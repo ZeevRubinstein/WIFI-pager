@@ -1,0 +1,345 @@
+{
+  "revision": "Compact WROOM-1U placement candidate; no final enclosure release",
+  "release_ready": false,
+  "coordinates": "mm; front view X right, Y down, Z toward rear; case front Z=0",
+  "case": {
+    "width": 70.5,
+    "height": 56.0,
+    "depth": 22.0,
+    "wall": 1.2,
+    "corner_radius": 3.0,
+    "split_z": 3.5
+  },
+  "panel": {
+    "mpn": "ER-TFT024IPS-3",
+    "origin": [
+      2.0,
+      3.0,
+      1.35
+    ],
+    "size": [
+      59.46,
+      42.72,
+      2.3
+    ],
+    "size_tolerance": [
+      0.2,
+      0.2,
+      0.1
+    ],
+    "active_offset": [
+      2.9,
+      3.0
+    ],
+    "active_size": [
+      48.96,
+      36.72
+    ]
+  },
+  "flex": {
+    "length": 27.0,
+    "tip_width": 25.5,
+    "wide_width": 31.5,
+    "pitch": 0.5,
+    "conductor_width": 0.35,
+    "tip_thickness": 0.3,
+    "tip_thickness_tolerance": 0.03,
+    "stiffener_length": 5.0,
+    "root_straight": 3.0,
+    "fold_radius": 4.05,
+    "root_z_from_panel_front_assumed": 1.3,
+    "center_y_from_panel_top_assumed": 21.36,
+    "unreinforced_thickness_assumed": 0.1
+  },
+  "connector": {
+    "mpn": "FH12-50S-0.5SH(55)",
+    "jlc_code": "C202116",
+    "contact_side": "bottom",
+    "rotation_deg_kicad": 90,
+    "body_width": 28.1,
+    "hold_down_span": 29.1,
+    "body_depth": 5.6,
+    "body_height": 2.0,
+    "mouth_local_y": 4.4,
+    "tip_stop_local_y": 0.0,
+    "contact_point_local_y": 1.3,
+    "conductor_height_above_pcb_ref": 0.55,
+    "open_latch_height_ref": 4.8
+  },
+  "pcb": {
+    "thickness": 1.2,
+    "outline": [
+      [
+        2.0,
+        2.0
+      ],
+      [
+        24.0,
+        2.0
+      ],
+      [
+        24.0,
+        3.75
+      ],
+      [
+        24.022148,
+        3.918232
+      ],
+      [
+        24.087083,
+        4.075
+      ],
+      [
+        24.190381,
+        4.209619
+      ],
+      [
+        24.325,
+        4.312917
+      ],
+      [
+        24.481768,
+        4.377852
+      ],
+      [
+        24.65,
+        4.4
+      ],
+      [
+        24.818232,
+        4.377852
+      ],
+      [
+        24.975,
+        4.312917
+      ],
+      [
+        25.109619,
+        4.209619
+      ],
+      [
+        25.212917,
+        4.075
+      ],
+      [
+        25.277852,
+        3.918232
+      ],
+      [
+        25.3,
+        3.75
+      ],
+      [
+        25.3,
+        2.0
+      ],
+      [
+        34.3,
+        2.0
+      ],
+      [
+        34.3,
+        5.099999999999998
+      ],
+      [
+        34.364741,
+        5.591756
+      ],
+      [
+        34.554552,
+        6.05
+      ],
+      [
+        34.856497,
+        6.443503
+      ],
+      [
+        35.25,
+        6.745448
+      ],
+      [
+        35.708244,
+        6.935259
+      ],
+      [
+        36.2,
+        7.0
+      ],
+      [
+        36.691756,
+        6.935259
+      ],
+      [
+        37.15,
+        6.745448
+      ],
+      [
+        37.543503,
+        6.443503
+      ],
+      [
+        37.845448,
+        6.05
+      ],
+      [
+        38.035259,
+        5.591756
+      ],
+      [
+        38.1,
+        5.1
+      ],
+      [
+        38.1,
+        2.0
+      ],
+      [
+        68.5,
+        2.0
+      ],
+      [
+        68.5,
+        54.0
+      ],
+      [
+        2.0,
+        54.0
+      ]
+    ],
+    "mounts": [
+      [
+        65,
+        5
+      ],
+      [
+        7,
+        49
+      ],
+      [
+        65,
+        50.5
+      ]
+    ],
+    "mount_hole_diameter": 2.4,
+    "front_post_radius": 2.5,
+    "rear_post_radius": 2.8,
+    "post_component_margin": 0.2
+  },
+  "anchors": {
+    "U1": {
+      "xy": [
+        15,
+        15
+      ],
+      "rotation": 0
+    },
+    "K1": {
+      "xy": [
+        14,
+        50.7
+      ],
+      "rotation": 0
+    },
+    "K2": {
+      "xy": [
+        28,
+        50.7
+      ],
+      "rotation": 0
+    },
+    "K3": {
+      "xy": [
+        42,
+        50.7
+      ],
+      "rotation": 0
+    },
+    "K4": {
+      "xy": [
+        56,
+        50.7
+      ],
+      "rotation": 0
+    },
+    "J3": {
+      "xy": [
+        5.6,
+        38
+      ],
+      "rotation": -90
+    },
+    "M1": {
+      "xy": [
+        55,
+        43.7
+      ],
+      "rotation": 0
+    }
+  },
+  "battery_envelope": {
+    "origin": [
+      4.0,
+      9.0,
+      15.2
+    ],
+    "size": [
+      62.3,
+      35.3,
+      5.3
+    ],
+    "selected": false,
+    "note": "503562 drawing maximum plus an engineering 20% thickness space reservation. Not a manufacturer-approved swelling allowance or a selected purchasable pack."
+  },
+  "assumptions": [
+    "2.4-inch panel remains provisional; neither factory has accepted the full assembly BOM",
+    "Panel drawing does not dimension FPC lateral datum or exit height; centered tip and 1.3 mm exit are placeholders",
+    "4.05 mm nominal fold radius is an engineering candidate, not a manufacturer-approved minimum",
+    "Connector insertion 4.4 mm, contact height 0.55 mm and open latch 4.8 mm are reference dimensions, not toleranced guarantees",
+    "FPC exposed conductor length and finish need compatibility confirmation against Hirose minimum 3.5 mm exposure",
+    "Case, PCB thickness, key spacing, battery envelope and screws are not frozen",
+    "Rear shell is removed during insertion/latching; the shallow front frame leaves side access while the panel is seated",
+    "No physical latch, FPC strain, antenna, battery, print or key force result is claimed",
+    "WROOM-1U module replaces MINI; no integrated antenna. External antenna/coax placement is not qualified.",
+    "Full populated height, plugs, cable strain relief, key travel, motor preload and rear-shell clearances are unfinished.",
+    "503562 drawing maximum plus an engineering 20% thickness space reservation. Not a manufacturer-approved swelling allowance or a selected purchasable pack.",
+    "Only module body maximum height is screened below; solder standoff and mated RF plug are not included.",
+    "Three post XY envelopes clear the panel drawing envelope; actual front/rear post solids are not generated here."
+  ],
+  "sources": [
+    {
+      "path": "references/components/e-panel.pdf",
+      "pages": [
+        6,
+        9,
+        10,
+        11
+      ],
+      "role": "Panel outline, active area, FPC conductor face, dimensions and pin functions"
+    },
+    {
+      "path": "references/shortlist/FH12-bottom-engineering.pdf",
+      "pages": [
+        2,
+        3,
+        5
+      ],
+      "drawing": "Hirose EDC3-150229-11",
+      "url": "https://s3.amazonaws.com/snapeda/datasheet/FH12-24S-05SH-55-_Hirose_Electric_Co_Ltd.pdf",
+      "role": "Manufacturer bottom-contact family drawing; page 5 includes exact 50-position part"
+    },
+    {
+      "path": "references/shortlist/ESP32-S3-WROOM.pdf",
+      "pages": [
+        42,
+        46
+      ],
+      "role": "New module body tolerance and land pattern"
+    }
+  ],
+  "external_antenna": {
+    "candidate": "FXP75.07.0045B",
+    "selected": false,
+    "placed": false,
+    "remaining": "Gain/revision discrepancy; complete antenna solder envelope; mated plug; 45 +/-5 mm coax route; bend/retention and closed-case RF."
+  }
+}

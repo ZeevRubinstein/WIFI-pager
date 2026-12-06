@@ -1,0 +1,12 @@
+(version 1)
+# TI DDF0008A lands have 0.15 mm gaps. Both vendors publish this capability.
+# Restrict the local clearance to two U4 pads; all other objects retain 0.20 mm.
+(rule "U4 manufacturer land spacing"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U4') && B.memberOfFootprint('U4')")
+  (constraint clearance (min 0.15mm)))
+(rule "Plated slots"
+  (condition "A.Type == 'Pad' && A.isPlated() && A.Hole_Size_X != A.Hole_Size_Y")
+  (constraint hole_size (min 0.5mm)))
+(rule "Nonplated holes"
+  (condition "A.Type == 'Pad' && !A.isPlated() && A.Hole_Size_X > 0mm")
+  (constraint hole_size (min 0.5mm)))

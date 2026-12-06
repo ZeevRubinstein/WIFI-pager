@@ -1,0 +1,23 @@
+name: Host checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: macos-14
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Firmware logic and Mac API
+        run: python3 verify/host_checks.py --output "$RUNNER_TEMP/pager-host-checks"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: host-check-results
+          path: ${{ runner.temp }}/pager-host-checks

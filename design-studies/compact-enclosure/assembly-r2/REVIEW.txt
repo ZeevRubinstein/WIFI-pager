@@ -1,0 +1,71 @@
+PLASTICS R2 — INTERMEDIATE REPAIR, NOT RELEASED
+5 December 2026
+
+Implemented in a separate directory; R1 remains withdrawn and unchanged.
+Neither PCB nor the production firmware was edited.
+
+CHANGES
+- Removed all four exterior battery strap slots and both external straps.
+- Kept the rear floor continuous, 2.4 mm thick, except required case screws.
+- Added two removable internal battery retainers, each held by two M2x6
+  socket-cap screws in blind CNC Kitchen M2x3 insert bosses.
+- Retainer centres are 28 mm wide, with 12 mm ends and 2.4 mm body thickness.
+- Counterbored end pads are 4 mm thick with 2 mm of plastic under the head.
+- Added 0.7 mm nominal screw-tip clearance, 0.4 mm with a combined 0.3 mm
+  screw/seat allowance. Each pilot has 3.8 mm solid plastic below its end.
+- LCD rails increased from 1.5 to 2.6 mm. Key bridge increased from 1.6 to
+  2.8 mm. Spring seats, four keys, stops and all PCB datums remain fixed.
+- Battery guide blocks are 4 mm high with 2.2–2.4 mm walls and broad roots.
+- Case is 71.7 x 61.8 x 26.5 mm, 2.3 mm deeper than R1. Front screw heads
+  add 0.22 mm. No outside battery strap adds thickness.
+- Rounded USB-C opening remains 13 x 6.3 mm, R2; checked cable gauge unchanged.
+
+VERIFIED DIGITAL EVIDENCE
+- 50813 collision/motion/access checks; no unexpected intersections.
+- Includes both immutable PCB courtyard unions and the retained height models.
+- All four key/spring motions and adjustment access retain their prior checks.
+- Motor insertion before PCB, battery insertion/removal and both retainer
+  insertion/removal paths now checked at 0.25 mm increments.
+- Rear closure and populated-PCB insertion sampled at 0.5 mm increments.
+- Eleven exported printable meshes, one connected solid each, watertight,
+  winding-consistent, and with their lowest print vertex on the bed plane.
+- Independent exported-STL floor coverage: R1 missing 276.723272 mm^3;
+  R2 missing 0.000000 mm^3. The test excludes only the three existing case-screw
+  counterbores with 0.01 mm radial allowance and 0.0001 mm Z allowance.
+- 3528 additional rear-wall rays, plus all four previous slot locations.
+- Both PCB hashes match. The inherited set of 62 protected files also matches.
+- Verification reports bind their source and STL hashes; validation/audit
+  failures replace their previous results with an ERROR report.
+
+STRENGTH SCREEN — NOT A PASS OR FEA
+A variable-width simply supported beam sensitivity calculation estimates
+0.054 mm/N centre deflection per retainer at ASSUMED E=1000 MPa, versus
+0.122 mm/N for the first narrow candidate. It includes softer E=500 MPa and
+1/3/10 N load cases; some combinations consume the nominal 0.75 mm PCB gap.
+The calculation is checked against the constant-width analytical formula.
+It omits clamp/pouch dynamics, anisotropy, creep, insert pullout and local
+stress concentration. It is NOT a drop, strength or lifetime qualification.
+The thicker key/LCD frame has not yet received a structural qualification.
+
+R1 REVIEW ITEMS
+R1-01: exterior battery slots removed; continuous-floor geometry verified.
+R1-02: motor-before-PCB sequence corrected and geometric path checked.
+R1-03: parts thickened; stiffness and real print/insert tests still pending.
+R1-04: antenna/coax and battery/NTC lead strain relief still incomplete.
+R1-05: pack, growth, FPC bend, motor preload and switch tolerances unresolved.
+R1-06: R2 explicitly NOT RELEASED. No Bambu project/G-code provided yet.
+
+NEXT ACCEPTANCE WORK
+Select an available protected battery and reconcile its actual dimensions,
+lead exit, polarity, permitted expansion and anti-rattle/contact lining.
+Complete antenna/coax, NTC/battery harness holders and accessible service loops.
+Qualify frame/retainer strength and assembly forces with the selected filament.
+Verify actual switch closure/overtravel, motor preload and LCD/FPC interfaces.
+Then produce and independently inspect the full Bambu package and toolpaths.
+Physical fit and functional tests require real components; no such results
+are claimed here. Do not print this intermediate package.
+
+Reproduce from project root:
+.tools/geometry/bin/python design-studies/compact-enclosure/assembly-r2/build.py
+.tools/geometry/bin/python design-studies/compact-enclosure/assembly-r2/validate.py
+.tools/geometry/bin/python design-studies/compact-enclosure/assembly-r2/audit_export.py

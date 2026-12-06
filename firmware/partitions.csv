@@ -1,0 +1,6 @@
+# Name,Type,SubType,Offset,Size
+# Arduino's uploader writes boot_app0 at 0xe000. Keep settings outside all upload ranges.
+otadata,data,ota,0xe000,0x2000
+app0,app,ota_0,0x10000,0x7d0000
+nvs,data,nvs,0x7e0000,0x10000
+phy_init,data,phy,0x7f0000,0x1000

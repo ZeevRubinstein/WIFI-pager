@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pager · native firmware and circuit</title>
+<style>
+:root{color-scheme:dark;font:15px/1.45 system-ui,sans-serif;color:#e8eef5;background:#0e151c}*{box-sizing:border-box}body{margin:0}main{max-width:1240px;margin:auto;padding:25px}h1{font-size:29px;margin:4px 0 10px}h2{font-size:19px;margin:0 0 14px}p{color:#b2c0ce;max-width:960px}.eyebrow{color:#75daba;font-size:12px;letter-spacing:1px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.card{background:#17232e;border:1px solid #344555;border-radius:13px;padding:20px;margin:18px 0}.grid{display:grid;grid-template-columns:minmax(320px,1.15fr) minmax(290px,1fr);gap:24px}button{font:inherit;padding:9px 13px;border:1px solid #607384;border-radius:7px;background:#243747;color:white;cursor:pointer}button.primary{background:#215f56;border-color:#72d9b9}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #83e9cc;outline-offset:3px}input,textarea{font:inherit;width:100%;padding:9px;color:#e8eef5;background:#0f1921;border:1px solid #536c7e;border-radius:6px}textarea{min-height:90px}label{display:block;font-size:12px;color:#b7c8d7;margin-top:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.display{position:relative;background:#050b10;aspect-ratio:4/3;border:7px solid #080e14;border-radius:8px;max-width:640px}.display img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}.display span{position:absolute;inset:0;display:grid;place-items:center;color:#a8bac7}.display img.sleep{opacity:.17}.badge{border:1px solid #465b6b;border-radius:6px;padding:7px 10px;color:#aabcce}.badge.on{color:#92ebce;background:#143c33;border-color:#3b8b73}.metrics{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:12px}.metric{padding:12px;background:#0f1b25;border-radius:7px}.metric label{margin:0 0 4px}.metric strong{font-size:22px;font-variant-numeric:tabular-nums}.small{font-size:12px}.error{color:#ffb78f;min-height:24px}.muted{color:#9aafbd}#reply{padding:12px;background:#12332e;border:1px solid #326556;border-radius:7px;margin-top:14px}canvas{width:100%;height:200px;display:block}details{margin:14px 0}summary{cursor:pointer;color:#c6d6e2}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:200px;overflow:auto;font-size:11px}.note{border-left:3px solid #dda34f;padding:10px 14px;background:#28291f}.nowrap{white-space:nowrap}@media(max-width:850px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}main{padding:16px}.card{padding:15px}}
+[hidden]{display:none!important}
+</style><main>
+<div class="eyebrow">ACTUAL ESP32-S3 FIRMWARE · NGSPICE POWER / KEY NETS · REAL MAC BACKEND</div>
+<h1>Interactive pager integration</h1>
+<p>Send a message, answer it with the four keys, and unplug or reconnect USB while the firmware runs. LCD pixels come from its SPI output. Voltage readings come from the coupled circuit solver, including U4.</p>
+<div class="row"><button id="start" class="primary">Start native simulation</button><button id="stop" disabled>Stop session</button><strong id="status" role="status">Stopped</strong></div>
+<div id="error" class="error" role="alert"></div><div id="operation" class="small muted" role="status"></div>
+<div class="row" aria-label="Observed integration stages"><span id="backend" class="badge">1 Backend listening</span><span id="api" class="badge">2 Device HTTPS request</span><span id="frame" class="badge">3 LCD pixels verified</span><span id="answered" class="badge">4 Reply stored</span></div>
+<section class="card grid"><div>
+<h2>Live simulated LCD</h2><div class="display"><img id="lcd" hidden alt="LCD framebuffer produced by the actual emulated firmware"><span id="idle">Start the simulator to see its LCD</span></div>
+<div class="row"><button data-key="prev" disabled>◀ Previous</button><button data-key="next" disabled>Next ▶</button><button data-key="ok" disabled>OK</button><button data-key="back" disabled>Back</button><button data-key="back" data-hold="true" disabled>Hold Back · Settings</button></div>
+<div class="row"><span id="backlight" class="badge">Backlight off</span><span id="motor" class="badge">Motor off</span></div>
+<p class="small">Next selects a reply; OK opens confirmation; OK again sends it. A first key press wakes an idle display. Key presses and USB changes run in simulated time.</p>
+<div class="row"><button id="usb" disabled>Connect USB</button><span id="source">Battery-only start · 3.4 V cell source</span></div>
+<p id="timing" class="small muted">The simulation runs slower than real hardware. This page stays available after a session ends.</p>
+</div><div>
+<h2>Send through the real backend</h2><form id="message">
+<label for="title">Title</label><input id="title" value="Native circuit test" maxlength="64" required>
+<label for="body">Message</label><textarea id="body" maxlength="1600" required>Firmware, Wi-Fi, LCD and circuit together.
+בדיקת הודעה ותשובה</textarea>
+<div class="two"><div><label for="choice1">Reply 1</label><input id="choice1" value="Received" maxlength="80" required></div><div><label for="choice2">Reply 2</label><input id="choice2" value="Need help" maxlength="80" required></div></div>
+<div class="row"><button id="send" class="primary" type="submit" disabled>Send message</button></div></form>
+<div id="reply" role="status">No message in this session.</div><p class="small" id="page-id"></p>
+<details><summary>Actual backend requests</summary><pre id="requests">Waiting for the firmware.</pre></details>
+<details><summary>Actual MCU serial output</summary><pre id="logs"></pre></details>
+</div></section>
+<section class="card"><h2>Coupled circuit readings</h2>
+<div class="metrics"><div class="metric"><label>MCU rail · +3V3</label><strong id="rail">—</strong></div><div class="metric"><label>LCD supply</label><strong id="lcd-rail">—</strong></div><div class="metric"><label>Battery terminal</label><strong id="battery">—</strong></div><div class="metric"><label>USB input</label><strong id="vbus">—</strong></div><div class="metric"><label>U4 supply</label><strong id="u4">—</strong></div><div class="metric"><label>Battery ADC node</label><strong id="bat-adc">—</strong></div><div class="metric"><label>VBUS ADC node</label><strong id="vbus-adc">—</strong></div><div class="metric"><label>Motor current</label><strong id="motor-a">—</strong></div></div>
+<p class="small" id="conversions">ADC conversion counts will appear after boot.</p>
+<canvas id="chart" width="1120" height="230" role="img" aria-label="Solved MCU, LCD and USB voltage traces over simulated time"></canvas>
+<div class="row small"><span style="color:#77dfba">● MCU rail</span><span style="color:#7db8ff">● LCD supply</span><span style="color:#eeb867">● USB input</span><span class="muted">Sampled every 0.1 simulated second; detailed solver trace retained locally.</span></div>
+</section>
+<p class="note small"><strong>Validation limits:</strong> virtual WPA2 and verified HTTPS run locally, with no public tunnel or Wokwi quota. The production application is unchanged; only synthetic test configuration is preloaded. Power/key nets include U4, but several ICs use limited functional models. LCD bytes are not an analog, per-bit U8 simulation. RF, physical brownouts, battery depletion/runtime, tolerances and hardware certification remain unproven.</p>
+<p class="small muted">Session limit: 110 simulated seconds or 25 wall-clock minutes. Stop closes the session’s emulator and backend. Both PCB designs remain unchanged. <a href="http://127.0.0.1:18792/">Existing Wokwi console</a> remains separate.</p>
+</main><script>
+const $=id=>document.getElementById(id);let last={},busy=false,actionError='',lastFrame='';
+for(const id of ['title','body','choice1','choice2']){try{const saved=sessionStorage.getItem('native-'+id);if(saved!==null)$(id).value=saved;}catch{}$(id).oninput=()=>{try{sessionStorage.setItem('native-'+id,$(id).value);}catch{}};}
+async function command(path,data){
+ if(busy&&path!=='/stop')return;busy=true;actionError='';$('operation').textContent=path==='/key'?'Applying physical key press…':path==='/send-page'?'Rendering and queuing message…':path==='/stop'?'Stopping session…':'Applying control…';
+ try{const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Pager-Simulation':'1'},body:JSON.stringify(data??{})});if(!r.ok)throw Error(await r.text());}
+ catch(e){actionError=e.message;}finally{busy=false;$('operation').textContent='';}
+}
+$('start').onclick=()=>command('/start');$('stop').onclick=()=>command('/stop');$('usb').onclick=()=>command('/usb',{attached:!last.sample?.attached});
+document.querySelectorAll('[data-key]').forEach(button=>button.onclick=()=>command('/key',{key:button.dataset.key,hold:button.dataset.hold==='true'}));
+$('message').onsubmit=e=>{e.preventDefault();command('/send-page',{title:$('title').value,body:$('body').value,choices:[$('choice1').value,$('choice2').value]});};
+function graph(samples){const c=$('chart'),g=c.getContext('2d'),w=c.width,h=c.height;g.clearRect(0,0,w,h);if(!samples.length)return;const a=Math.max(0,samples.at(-1).t-30),b=Math.max(a+1,samples.at(-1).t),x=t=>50+(t-a)/(b-a)*(w-65),y=v=>h-27-v/5.5*(h-40);g.font='12px system-ui';for(let v=0;v<=5;v++){g.strokeStyle='#2d4152';g.beginPath();g.moveTo(50,y(v));g.lineTo(w-15,y(v));g.stroke();g.fillStyle='#a5bac9';g.fillText(v+' V',8,y(v)+4);}for(const [key,color] of [['rail','#77dfba'],['lcd','#7db8ff'],['vbus','#eeb867']]){g.strokeStyle=color;g.lineWidth=2;g.beginPath();let started=false;for(const s of samples){if(s.t<a||!Number.isFinite(s[key]))continue;started?g.lineTo(x(s.t),y(s[key])):g.moveTo(x(s.t),y(s[key]));started=true;}g.stroke();}g.fillStyle='#a5bac9';g.fillText(a.toFixed(1)+' s',50,h-7);g.fillText(b.toFixed(1)+' simulated s',w-150,h-7);}
+async function update(){
+ try{const r=await fetch('/state');if(!r.ok)throw Error('Local console unavailable');const s=await r.json();last=s;const t=s.sample||{},p=s.page;
+ $('status').textContent=s.label;$('error').textContent=s.error||s.backendError||actionError||'';
+ $('start').disabled=busy||s.starting||s.running;$('stop').disabled=!s.running&&!s.starting;
+ $('send').disabled=busy||!s.running||!s.apiConfirmed||p?.status==='pending';$('usb').disabled=busy||!s.running;
+ document.querySelectorAll('[data-key]').forEach(b=>b.disabled=busy||!s.running);
+ for(const [id,on] of [['backend',s.backendReady],['api',s.apiConfirmed],['frame',s.frameMatched],['answered',p?.status==='answered']])$(id).classList.toggle('on',!!on);
+ for(const [id,key] of [['rail','+3V3'],['lcd-rail','LCD_2V8'],['battery','VBAT'],['vbus','VBUS_RAW'],['u4','u4a_supply_v'],['bat-adc','BAT_ADC'],['vbus-adc','VBUS_ADC']])$(id).textContent=Number.isFinite(t[key])?t[key].toFixed(3)+' V':'—';
+ $('motor-a').textContent=Number.isFinite(t.motor_a)?(1000*t.motor_a).toFixed(1)+' mA':'—';
+ for(const id of ['backlight','motor']){$(id).classList.toggle('on',!!t[id]);$(id).textContent=id[0].toUpperCase()+id.slice(1)+(t[id]?' on':' off');}
+ $('usb').textContent=t.attached?'Unplug USB':'Connect USB';$('source').textContent=t.attached?'USB connected · battery remains attached':'Battery-only · 3.4 V cell source';
+ if(t.frame_sha256&&t.frame_sha256!==lastFrame){lastFrame=t.frame_sha256;$('lcd').src='/frame.png?t='+encodeURIComponent(t.frame_sha256);$('lcd').hidden=false;$('idle').hidden=true;}
+ if(s.starting&&!s.sample){lastFrame='';$('lcd').hidden=true;$('idle').hidden=false;$('idle').textContent='Booting the actual firmware…';}
+ $('lcd').classList.toggle('sleep',!t.backlight);
+ if(Number.isFinite(t.simulated_s)){$('timing').textContent=t.simulated_s.toFixed(1)+' simulated seconds · '+t.wall_s.toFixed(1)+' wall seconds · '+(t.simulated_s/t.wall_s).toFixed(2)+'× real time'+(s.running?'':' · retained final frame');$('conversions').textContent='Actual firmware ADC conversions: battery '+t.battery_conversions+' · VBUS '+t.vbus_conversions;}
+ $('reply').textContent=!p?'No message in this session.':p.status==='answered'?'Backend stored reply: '+p.reply:s.frameMatched?'Message pixels verified on the simulated LCD. Choose and confirm a reply.':'Message queued; waiting for the firmware to fetch and render it.';
+ $('page-id').textContent=p?'Message ID: '+p.id:'';$('requests').textContent=s.backendEvents?.length?s.backendEvents.map(e=>new Date(e.time).toLocaleTimeString()+' '+e.method+' '+e.path+' → '+e.status).join('\n'):'Waiting for the firmware.';$('logs').textContent=s.logs||'';graph(s.samples||[]);
+ }catch(e){$('status').textContent='Local console disconnected';$('error').textContent=e.message;}
+ setTimeout(update,750);
+}update();
+</script></html>

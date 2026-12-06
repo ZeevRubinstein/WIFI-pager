@@ -1,0 +1,14 @@
+[package]
+name = "pager-u8-observer"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+esp32s3 = { path = "../../../../esp32sim/esp32s3" }
+esp-soc = { path = "../../../../esp32sim/esp-soc" }
+esp-periph = { path = "../../../../esp32sim/esp-periph" }
+
+[profile.release]
+opt-level = 3
+debug = 1
+

@@ -1,0 +1,14 @@
+[package]
+name = "pager-fifo-bridge"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+esp32s3 = { path = "../engine/esp32s3" }
+esp-soc = { path = "../engine/esp-soc" }
+esp-periph = { path = "../engine/esp-periph" }
+
+[profile.release]
+opt-level = 3
+debug = 1
+

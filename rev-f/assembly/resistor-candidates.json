@@ -1,0 +1,418 @@
+{
+  "status": "component_batch_applied_baseline_values_retained_for_comparison",
+  "date": "2026-12-04",
+  "temperature_screen_C": [
+    -30,
+    85
+  ],
+  "reference_temperature_C": 25,
+  "scope": "Screen resistor selection across temperature and allocated solder/endurance shifts. This is not a validated combined-stress, service-life, safety or supplier guarantee.",
+  "families": {
+    "royal_0603_1pct_100ppm": {
+      "initial_fraction": 0.01,
+      "TCR_ppm_per_C": 100,
+      "solder_heat_fraction": 0.01,
+      "solder_heat_ohm": 0.05,
+      "endurance_fraction": 0.01,
+      "endurance_ohm": 0.05,
+      "screen_fraction": 0.04,
+      "low_resistance_screen_fraction": 0.045,
+      "low_resistance_threshold_ohm": 100,
+      "rated_power_W_at_70C": 0.1,
+      "zero_power_temperature_C": 155,
+      "working_voltage_V": 75,
+      "body_max_LWH_mm": [
+        1.7,
+        0.9,
+        0.55
+      ],
+      "source": "references/shortlist/ROYALOHM-GeneralPurpose.pdf",
+      "source_url": "https://www.royalohm.com/assets/pdf/products/smd/1.pdf",
+      "source_pages": "1-3; electrical/stress table PDF page3"
+    },
+    "yageo_rt_0603_0p1_25ppm": {
+      "initial_fraction": 0.001,
+      "TCR_ppm_per_C": 25,
+      "solder_heat_fraction": 0.005,
+      "solder_heat_ohm": 0.05,
+      "endurance_fraction": 0.005,
+      "endurance_ohm": 0.05,
+      "screen_fraction": 0.015,
+      "rated_power_W_at_70C": 0.1,
+      "zero_power_temperature_C": 155,
+      "working_voltage_V": 75,
+      "body_max_LWH_mm": [
+        1.7,
+        0.9,
+        0.55
+      ],
+      "source": "references/shortlist/YAGEO-RT.pdf",
+      "source_url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "source_pages": "RT V17,2026-02-12 pp2,4-8; stress tables pp7-8"
+    },
+    "panasonic_era3a_0p1_25ppm": {
+      "initial_fraction": 0.001,
+      "TCR_ppm_per_C": 25,
+      "reference_temperature_C": 20,
+      "solder_heat_fraction": 0.001,
+      "solder_heat_ohm": 0,
+      "endurance_fraction": 0.001,
+      "endurance_ohm": 0,
+      "screen_fraction": 0.005,
+      "rated_power_W_at_85C": 0.1,
+      "zero_power_temperature_C": 155,
+      "working_voltage_V": 75,
+      "body_max_LWH_mm": [
+        1.8,
+        1,
+        0.55
+      ],
+      "source": "references/shortlist/PANASONIC-ERA-A.pdf",
+      "source_url": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/AOA0000C307.pdf",
+      "source_pages": "24-Apr-2024 pp1-3;>=47ohm heat and endurance shifts each0.1%"
+    },
+    "ralec_rtt03_1pct_100ppm": {
+      "initial_fraction": 0.01,
+      "TCR_ppm_per_C": 100,
+      "reference_temperature_C": 20,
+      "solder_heat_fraction": 0.01,
+      "solder_heat_ohm": 0,
+      "endurance_fraction": 0.005,
+      "endurance_ohm": 0,
+      "screen_fraction": 0.035,
+      "rated_power_W_at_70C": 0.1,
+      "zero_power_temperature_C": 155,
+      "working_voltage_V": 75,
+      "body_max_LWH_mm": [
+        1.7,
+        0.9,
+        0.55
+      ],
+      "source": "references/shortlist/RALEC-RTT.pdf",
+      "source_url": "https://www.ralec.com/upload/media/product/file/IE-SP-010%20.pdf",
+      "source_pages": "2026-01-27 pp1-3,6,8;RTT03 F heat1%,load life0.5%"
+    }
+  },
+  "groups": [
+    {
+      "designators": [
+        "R20",
+        "R21"
+      ],
+      "current_value": "3.65k",
+      "proposed_value": "3.65k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "family": "royal_0603_1pct_100ppm",
+      "manufacturer": "UNI-ROYAL (Uniroyal Electronics)",
+      "mpn": "0603WAF3651T5E",
+      "jlcpcb_code": "C22999",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/0603WAF3651T5E/C22999",
+      "jlcpcb_status": "catalog_identity_observed_stock_not_reserved",
+      "pcbway_status": "exact_sourcing_and_assembly_acceptance_pending"
+    },
+    {
+      "designators": [
+        "R22"
+      ],
+      "current_value": "68k",
+      "proposed_value": "68k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "family": "royal_0603_1pct_100ppm",
+      "manufacturer": "UNI-ROYAL (Uniroyal Electronics)",
+      "mpn": "0603WAF6802T5E",
+      "jlcpcb_code": "C23231",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/0603WAF6802T5E/C23231",
+      "jlcpcb_status": "catalog_identity_observed_stock_not_reserved",
+      "pcbway_status": "exact_sourcing_and_assembly_acceptance_pending"
+    },
+    {
+      "designators": [
+        "R23",
+        "R24",
+        "R25",
+        "R26",
+        "R47",
+        "R48",
+        "R3",
+        "R4",
+        "R51",
+        "R52",
+        "R61",
+        "R62",
+        "R63",
+        "R64",
+        "R65",
+        "R66",
+        "R71"
+      ],
+      "current_value": "100k",
+      "proposed_value": "100k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "family": "royal_0603_1pct_100ppm",
+      "manufacturer": "UNI-ROYAL (Uniroyal Electronics)",
+      "mpn": "0603WAF1003T5E",
+      "jlcpcb_code": "C25803",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/0603WAF1003T5E/C25803",
+      "jlcpcb_status": "catalog_identity_observed_stock_not_reserved",
+      "pcbway_status": "exact_sourcing_and_assembly_acceptance_pending"
+    },
+    {
+      "designators": [
+        "R30",
+        "R70"
+      ],
+      "current_value": "100",
+      "proposed_value": "100",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "family": "royal_0603_1pct_100ppm",
+      "manufacturer": "UNI-ROYAL (Uniroyal Electronics)",
+      "mpn": "0603WAF1000T5E",
+      "jlcpcb_code": "C22775",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/0603WAF1000T5E/C22775",
+      "jlcpcb_status": "catalog_identity_observed_stock_not_reserved",
+      "pcbway_status": "exact_sourcing_and_assembly_acceptance_pending"
+    },
+    {
+      "designators": [
+        "R31"
+      ],
+      "current_value": "560k",
+      "proposed_value": "56k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "family": "panasonic_era3a_0p1_25ppm",
+      "manufacturer": "PANASONIC",
+      "mpn": "ERA3AEB563V",
+      "jlcpcb_code": "C445639",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/ERA3AEB563V/C445639",
+      "jlcpcb_status": "catalog_identity_observed_stock_not_reserved",
+      "pcbway_status": "exact_sourcing_and_assembly_acceptance_pending"
+    },
+    {
+      "designators": [
+        "R32"
+      ],
+      "current_value": "100k",
+      "proposed_value": "10k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "family": "panasonic_era3a_0p1_25ppm",
+      "manufacturer": "PANASONIC",
+      "mpn": "ERA3AEB103V",
+      "jlcpcb_code": "C190610",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/ERA3AEB103V/C190610",
+      "jlcpcb_status": "catalog_identity_observed_stock_not_reserved",
+      "pcbway_status": "exact_sourcing_and_assembly_acceptance_pending"
+    },
+    {
+      "designators": [
+        "R40"
+      ],
+      "current_value": "3.9k",
+      "proposed_value": "3.9k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "family": "royal_0603_1pct_100ppm",
+      "manufacturer": "UNI-ROYAL (Uniroyal Electronics)",
+      "mpn": "0603WAF3901T5E",
+      "jlcpcb_code": "C23018",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/0603WAF3901T5E/C23018",
+      "jlcpcb_status": "catalog_identity_observed_stock_not_reserved",
+      "pcbway_status": "exact_sourcing_and_assembly_acceptance_pending"
+    },
+    {
+      "designators": [
+        "R41"
+      ],
+      "current_value": "82k",
+      "proposed_value": "82k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "family": "yageo_rt_0603_0p1_25ppm",
+      "manufacturer": "YAGEO",
+      "mpn": "RT0603BRD0782KL",
+      "jlcpcb_code": "C728598",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/RT0603BRD0782KL/C728598",
+      "jlcpcb_status": "catalog_identity_observed_stock_not_reserved",
+      "pcbway_status": "exact_sourcing_and_assembly_acceptance_pending"
+    },
+    {
+      "designators": [
+        "R42"
+      ],
+      "current_value": "18k",
+      "proposed_value": "18k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "family": "yageo_rt_0603_0p1_25ppm",
+      "manufacturer": "YAGEO",
+      "mpn": "RT0603BRD0718KL",
+      "jlcpcb_code": "C309650",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/RT0603BRD0718KL/C309650",
+      "jlcpcb_status": "catalog_identity_observed_stock_not_reserved",
+      "pcbway_status": "exact_sourcing_and_assembly_acceptance_pending"
+    },
+    {
+      "designators": [
+        "R43"
+      ],
+      "current_value": "33k",
+      "proposed_value": "33k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "family": "yageo_rt_0603_0p1_25ppm",
+      "manufacturer": "YAGEO",
+      "mpn": "RT0603BRD0733KL",
+      "jlcpcb_code": "C705768",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/RT0603BRD0733KL/C705768",
+      "jlcpcb_status": "catalog_identity_observed_stock_not_reserved",
+      "pcbway_status": "exact_sourcing_and_assembly_acceptance_pending"
+    },
+    {
+      "designators": [
+        "R44"
+      ],
+      "current_value": "68k",
+      "proposed_value": "68k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "family": "yageo_rt_0603_0p1_25ppm",
+      "manufacturer": "YAGEO",
+      "mpn": "RT0603BRD0768KL",
+      "jlcpcb_code": "C705793",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/RT0603BRD0768KL/C705793",
+      "jlcpcb_status": "catalog_identity_observed_stock_not_reserved",
+      "pcbway_status": "exact_sourcing_and_assembly_acceptance_pending"
+    },
+    {
+      "designators": [
+        "R49",
+        "R5",
+        "R7"
+      ],
+      "current_value": "1M",
+      "proposed_value": "1M",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "family": "royal_0603_1pct_100ppm",
+      "manufacturer": "UNI-ROYAL (Uniroyal Electronics)",
+      "mpn": "0603WAF1004T5E",
+      "jlcpcb_code": "C22935",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/0603WAF1004T5E/C22935",
+      "jlcpcb_status": "catalog_identity_observed_stock_not_reserved",
+      "pcbway_status": "exact_sourcing_and_assembly_acceptance_pending"
+    },
+    {
+      "designators": [
+        "R1",
+        "R2",
+        "RK1",
+        "RK2",
+        "RK3",
+        "RK4"
+      ],
+      "current_value": "10k",
+      "proposed_value": "10k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "family": "royal_0603_1pct_100ppm",
+      "manufacturer": "UNI-ROYAL (Uniroyal Electronics)",
+      "mpn": "0603WAF1002T5E",
+      "jlcpcb_code": "C25804",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/0603WAF1002T5E/C25804",
+      "jlcpcb_status": "catalog_identity_observed_stock_not_reserved",
+      "pcbway_status": "exact_sourcing_and_assembly_acceptance_pending"
+    },
+    {
+      "designators": [
+        "R6",
+        "R8"
+      ],
+      "current_value": "330k",
+      "proposed_value": "330k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "family": "royal_0603_1pct_100ppm",
+      "manufacturer": "UNI-ROYAL (Uniroyal Electronics)",
+      "mpn": "0603WAF3303T5E",
+      "jlcpcb_code": "C23137",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/0603WAF3303T5E/C23137",
+      "jlcpcb_status": "catalog_identity_observed_stock_not_reserved",
+      "pcbway_status": "exact_sourcing_and_assembly_acceptance_pending"
+    },
+    {
+      "designators": [
+        "R10",
+        "R11"
+      ],
+      "current_value": "22",
+      "proposed_value": "22",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "family": "royal_0603_1pct_100ppm",
+      "manufacturer": "UNI-ROYAL (Uniroyal Electronics)",
+      "mpn": "0603WAF220JT5E",
+      "jlcpcb_code": "C23345",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/0603WAF220JT5E/C23345",
+      "jlcpcb_status": "catalog_identity_observed_stock_not_reserved",
+      "pcbway_status": "exact_sourcing_and_assembly_acceptance_pending"
+    },
+    {
+      "designators": [
+        "R50"
+      ],
+      "current_value": "887k",
+      "proposed_value": "887k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "family": "ralec_rtt03_1pct_100ppm",
+      "manufacturer": "RALEC",
+      "mpn": "RTT038873FTP",
+      "jlcpcb_code": "C103858",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/RTT038873FTP/C103858",
+      "jlcpcb_status": "catalog_identity_observed_stock_not_reserved",
+      "pcbway_status": "exact_sourcing_and_assembly_acceptance_pending"
+    },
+    {
+      "designators": [
+        "R80"
+      ],
+      "current_value": "19.2k",
+      "proposed_value": "19.1k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "family": "yageo_rt_0603_0p1_25ppm",
+      "manufacturer": "YAGEO",
+      "mpn": "RT0603BRD0719K1L",
+      "jlcpcb_code": "C861184",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/RT0603BRD0719K1L/C861184",
+      "jlcpcb_status": "catalog_identity_observed_stock_not_reserved",
+      "pcbway_status": "exact_sourcing_and_assembly_acceptance_pending"
+    },
+    {
+      "designators": [
+        "R81"
+      ],
+      "current_value": "1.21k",
+      "proposed_value": "1.21k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "family": "royal_0603_1pct_100ppm",
+      "manufacturer": "UNI-ROYAL (Uniroyal Electronics)",
+      "mpn": "0603WAF1211T5E",
+      "jlcpcb_code": "C22835",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/0603WAF1211T5E/C22835",
+      "jlcpcb_status": "catalog_identity_observed_stock_not_reserved",
+      "pcbway_status": "exact_sourcing_and_assembly_acceptance_pending"
+    },
+    {
+      "designators": [
+        "R60"
+      ],
+      "current_value": "10.5k",
+      "proposed_value": "10.5k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "family": "royal_0603_1pct_100ppm",
+      "manufacturer": "UNI-ROYAL (Uniroyal Electronics)",
+      "mpn": "0603WAF1052T5E",
+      "jlcpcb_code": "C22855",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/0603WAF1052T5E/C22855",
+      "jlcpcb_status": "catalog_identity_observed_stock_not_reserved",
+      "pcbway_status": "exact_sourcing_and_assembly_acceptance_pending"
+    }
+  ],
+  "open": [
+    "Selections are applied to the schematic and both component-board variants, including R80=19.1k. Remaining source/thermal/current/enclosure/factory qualification is explicit.",
+    "19.1k R80 changes the nominal current setting from TI\u2019s 19.2k table point. The equation-based sensitivity and the existing Q3 +15% leakage allowance remain conditional.",
+    "NTC endpoints still use an assumed +/-2.5% R-T envelope. Select exact protected battery/probe and verify trip temperature, contact and startup.",
+    "Stress-table sums are engineering allowances, not guaranteed combined-stress or multi-year bounds. Humidity, board strain, overload and manufacturing shifts still need qualification.",
+    "Obtain both factory sourcing/assembly acceptance and actual five-board pricing.",
+    "56k/10k divider has50uA nominal consumption versus5uA before.0.5% envelope is an engineering allowance; PWM line/load, power-save ripple and transients still need qualification."
+  ]
+}

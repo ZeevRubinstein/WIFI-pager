@@ -1,0 +1,225 @@
+{
+  "revision": "F mechanical candidate 2 - antenna edge corrected",
+  "release_ready": false,
+  "coordinates": "mm; front view X right, Y down, Z toward rear; case front Z=0",
+  "case": {
+    "width": 91.0,
+    "height": 54.0,
+    "depth": 18.2,
+    "wall": 1.2,
+    "corner_radius": 3.0,
+    "split_z": 3.5
+  },
+  "panel": {
+    "mpn": "ER-TFT024IPS-3",
+    "origin": [
+      22.5,
+      3.0,
+      1.35
+    ],
+    "size": [
+      59.46,
+      42.72,
+      2.3
+    ],
+    "size_tolerance": [
+      0.2,
+      0.2,
+      0.1
+    ],
+    "active_offset": [
+      2.9,
+      3.0
+    ],
+    "active_size": [
+      48.96,
+      36.72
+    ]
+  },
+  "flex": {
+    "length": 27.0,
+    "tip_width": 25.5,
+    "wide_width": 31.5,
+    "pitch": 0.5,
+    "conductor_width": 0.35,
+    "tip_thickness": 0.3,
+    "tip_thickness_tolerance": 0.03,
+    "stiffener_length": 5.0,
+    "root_straight": 3.5,
+    "fold_radius": 3.0,
+    "root_z_from_panel_front_assumed": 1.3,
+    "center_y_from_panel_top_assumed": 21.36,
+    "unreinforced_thickness_assumed": 0.1
+  },
+  "connector": {
+    "mpn": "FH12-50S-0.5SH(55)",
+    "jlc_code": "C202116",
+    "contact_side": "bottom",
+    "rotation_deg_kicad": 90,
+    "body_width": 28.1,
+    "hold_down_span": 29.1,
+    "body_depth": 5.6,
+    "body_height": 2.0,
+    "mouth_local_y": 4.4,
+    "tip_stop_local_y": 0.0,
+    "contact_point_local_y": 1.3,
+    "conductor_height_above_pcb_ref": 0.55,
+    "open_latch_height_ref": 4.8
+  },
+  "pcb": {
+    "thickness": 1.2,
+    "outline": [
+      [
+        6.55,
+        2.0
+      ],
+      [
+        89.0,
+        2.0
+      ],
+      [
+        89.0,
+        52.0
+      ],
+      [
+        2.0,
+        52.0
+      ],
+      [
+        2.0,
+        35.0
+      ],
+      [
+        6.55,
+        35.0
+      ]
+    ],
+    "mounts": [
+      [
+        18.0,
+        33.5
+      ],
+      [
+        36.0,
+        49.5
+      ],
+      [
+        85.5,
+        49.5
+      ]
+    ],
+    "mount_hole_diameter": 2.4,
+    "front_post_radius": 2.5,
+    "rear_post_radius": 2.8,
+    "post_component_margin": 0.2
+  },
+  "anchors": {
+    "U1": {
+      "xy": [
+        11.75,
+        12.0
+      ],
+      "rotation": 90,
+      "note": "Manufacturer lands audited; antenna boundary x=6.55 mm coincides nominally with PCB cutout. Nearest copper edge x=6.90 mm; critical profile tolerance and closed-case RF remain unqualified."
+    },
+    "K1": {
+      "xy": [
+        7.0,
+        40.0
+      ],
+      "rotation": 0
+    },
+    "K2": {
+      "xy": [
+        16.0,
+        40.0
+      ],
+      "rotation": 0
+    },
+    "K3": {
+      "xy": [
+        7.0,
+        48.0
+      ],
+      "rotation": 0
+    },
+    "K4": {
+      "xy": [
+        16.0,
+        48.0
+      ],
+      "rotation": 0
+    },
+    "J3": {
+      "xy": [
+        52.0,
+        48.4
+      ],
+      "rotation": 0,
+      "note": "USB shell datum relative to case opening must be checked"
+    },
+    "M1": {
+      "xy": [
+        67.0,
+        49.0
+      ],
+      "rotation": 0,
+      "note": "Final mechanical assembly, not PCBA reflow"
+    }
+  },
+  "battery_envelope": {
+    "origin": [
+      22.0,
+      8.0,
+      11.1
+    ],
+    "size": [
+      62.0,
+      34.0,
+      5.0
+    ],
+    "selected": false,
+    "note": "Space reservation only; no protected pack qualified or purchased"
+  },
+  "assumptions": [
+    "2.4-inch panel remains provisional; neither factory has accepted the full assembly BOM",
+    "Panel drawing does not dimension FPC lateral datum or exit height; centered tip and 1.3 mm exit are placeholders",
+    "3 mm nominal fold radius is an engineering candidate, not a manufacturer-approved minimum",
+    "Connector insertion 4.4 mm, contact height 0.55 mm and open latch 4.8 mm are reference dimensions, not toleranced guarantees",
+    "FPC exposed conductor length and finish need compatibility confirmation against Hirose minimum 3.5 mm exposure",
+    "Case, PCB thickness, key spacing, battery envelope and screws are not frozen",
+    "Rear shell is removed during insertion/latching; the shallow front frame leaves side access while the panel is seated",
+    "No physical latch, FPC strain, antenna, battery, print or key force result is claimed",
+    "Antenna-edge profile requested at +/-0.10 mm: 0.35 mm nominal copper clearance gives 0.25 mm after profile tolerance only; factory acceptance and copper registration remain open"
+  ],
+  "sources": [
+    {
+      "path": "references/components/e-panel.pdf",
+      "pages": [
+        6,
+        9,
+        10,
+        11
+      ],
+      "role": "Panel outline, active area, FPC conductor face, dimensions and pin functions"
+    },
+    {
+      "path": "references/shortlist/FH12-bottom-engineering.pdf",
+      "pages": [
+        2,
+        3,
+        5
+      ],
+      "drawing": "Hirose EDC3-150229-11",
+      "url": "https://s3.amazonaws.com/snapeda/datasheet/FH12-24S-05SH-55-_Hirose_Electric_Co_Ltd.pdf",
+      "role": "Manufacturer bottom-contact family drawing; page 5 includes exact 50-position part"
+    },
+    {
+      "path": "references/shortlist/ESP32-S3-MINI.pdf",
+      "pages": [
+        45
+      ],
+      "role": "Manufacturer MCU outline, antenna boundary and audited land pattern"
+    }
+  ]
+}

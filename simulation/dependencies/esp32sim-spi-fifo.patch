@@ -1,0 +1,236 @@
+diff --git a/esp32s3/src/bus.rs b/esp32s3/src/bus.rs
+index fca2646..ab91148 100644
+--- a/esp32s3/src/bus.rs
++++ b/esp32s3/src/bus.rs
+@@ -60,6 +60,7 @@ pub struct SocBus {
+     /// Experimental register-derived SPI2 wire timing; disabled for baseline runs.
+     pub spi2_timing: bool,
+     spi2_scheduled: Option<(u64, Spi2DmaCompletion)>,
++    spi2_fifo_deadline: Option<u64>,
+     spi2_pins: Option<esp_soc::board::SpiPins>,
+     /// SPI3's DMA descriptor fault and routes, as SPI2's above (no wire timing).
+     pub spi3_dma_fault: Option<DmaDescriptorFault>,
+@@ -148,7 +149,7 @@ static BUS_EPOCHS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::
+ const UART_FIFOS: [u32; 3] = [0x6000_0000, 0x6001_0000, 0x6002_e000];
+ 
+ impl SocBus {
+-    pub(crate) fn cancel_spi2_timing(&mut self) { self.spi2_scheduled = None; self.spi2_pins = None; self.spi3_pins = None; }
++    pub(crate) fn cancel_spi2_timing(&mut self) { self.spi2_scheduled = None; self.spi2_fifo_deadline = None; self.spi2_pins = None; self.spi3_pins = None; }
+ 
+     pub fn new(flash_size: usize, psram_size: usize, mac: [u8; 6]) -> Self { Self::with_sizes(flash_size, psram_size, mac) }
+     pub fn with_sizes(flash_size: usize, psram_size: usize, mac: [u8; 6]) -> Self {
+@@ -157,7 +158,7 @@ impl SocBus {
+             sram: vec![0; SRAM_SIZE], irom: vec![0; (IROM_MASK_HIGH - IROM_MASK_LOW) as usize], drom: vec![0; (DROM_MASK_HIGH - DROM_MASK_LOW) as usize],
+             rtc_fast: vec![0; 8192], rtc_slow: vec![0; 8192], flash: vec![0xff; flash_size], psram: vec![0; psram_size],
+             mmu: [MMU_INVALID; MMU_ENTRIES], periph: Peripherals::new(mac), board: Box::new(crate::board::Atech14::new()), uart_pins: false, cycles: 0, last_fault: None, spi2_dma_fault: None, irq_dirty: false, ena_latency: Default::default(), gpio_events: None, debug: Default::default(), board_edges: true,
+-            spi2_timing: false, spi2_scheduled: None, spi2_pins: None, spi3_dma_fault: None, spi3_pins: None,
++            spi2_timing: false, spi2_scheduled: None, spi2_fifo_deadline: None, spi2_pins: None, spi3_dma_fault: None, spi3_pins: None,
+             tlb: vec![TlbEntry::EMPTY; TLB_SIZE], page_ver: Vec::new(), ver_base: [0; 7], flash_epoch: BUS_EPOCHS.fetch_add(1, std::sync::atomic::Ordering::Relaxed) << 32, code_blk: Vec::new(), tick_pending: 0, tick_budget: 0, defer_mmio: false, mmio_deferred: false, vq_violations: 0,
+             approximate_cache: None, approximate_cache_pending: 0, approximate_cache_fast_internal: false, approximate_cache_inline: false,
+             approximate_cache_yield_miss: false,
+@@ -543,13 +544,27 @@ impl SocBus {
+         let old_gpio_enable = self.periph.gpio.enable;
+         let ena_port = UART_FIFOS.iter().position(|&f| f + 0xc == a);
+         let old_ena = ena_port.map_or(0, |i| self.periph.uart[i].int_ena);
+-        if a == PERIPH_BASE + 0x24_000 && v & (1 << 24) != 0 && !self.periph.spi2.has_pending_transfer() {
++        let start_spi2 = a == PERIPH_BASE + 0x24_000 && v & (1 << 24) != 0 && !self.periph.spi2.has_pending_transfer();
++        if start_spi2 {
+             self.spi2_pins = self.board.uses_spi_pins().then(|| self.periph.spi2_pins());
+         }
+         if a == PERIPH_BASE + 0x25_000 && v & (1 << 24) != 0 && !self.periph.spi3.has_pending_transfer() {
+             self.spi3_pins = self.board.uses_spi_pins().then(|| self.periph.spi3_pins());
+         }
+         self.periph.write32(a, v);
++        if start_spi2 && self.spi2_timing && self.periph.spi2.dma_tx_pending.is_none() {
++            // IDF 4.4.7 (pager's Arduino 2.x), soc/esp32s3/include/soc/spi_reg.h:
++            // CLK_GATE (0xe8) MST_CLK_SEL bit 2 selects PLL80 or the 40 MHz XTAL.
++            // Snapshot at USR, like the FIFO payload; later register writes cannot
++            // shorten this transaction. Static clocks, SDR wire-time floor only:
++            // no pad/CS setup/hold delay, clock-gating pause or analog edge model.
++            let source_hz = if self.periph.spi2.read(0xe8) & 4 != 0 { 80_000_000 } else { 40_000_000 };
++            let wire = self.periph.spi2.wire_source_cycles();
++            let cycles = (wire * crate::periph::CPU_HZ).div_ceil(source_hz);
++            let deadline = self.cycles.saturating_add(cycles);
++            self.spi2_fifo_deadline = Some(deadline);
++            if self.periph.spi2.log { eprintln!("[spi2-timing] fifo start={} due={} source_hz={} wire_clocks={}", self.cycles, deadline, source_hz, wire); }
++        }
+         if matches!(a & !0xfff, 0x6000_4000 | 0x6000_9000) && self.board.uses_gpio_waveform() {
+             self.board.gpio_waveform_at(self.cycles, esp_soc::pins::ChipPins::S3.routes(&self.periph.gpio, &self.periph.io_mux));
+         }
+@@ -909,6 +924,10 @@ impl SocBus {
+             let until = u64::from(self.tick_pending).saturating_add(deadline.saturating_sub(self.cycles));
+             budget = budget.min(until.clamp(1, u64::from(MAX_TICK_DEFER)) as u32);
+         }
++        if let Some(deadline) = self.spi2_fifo_deadline {
++            let until = u64::from(self.tick_pending).saturating_add(deadline.saturating_sub(self.cycles));
++            budget = budget.min(until.clamp(1, u64::from(MAX_TICK_DEFER)) as u32);
++        }
+         if let Some(deadline) = self.board.next_deadline() {
+             let until_deadline = u64::from(self.tick_pending)
+                 .saturating_add(deadline.saturating_sub(self.cycles))
+diff --git a/esp32s3/src/bus/dma.rs b/esp32s3/src/bus/dma.rs
+index 70ce586..f32eca7 100644
+--- a/esp32s3/src/bus/dma.rs
++++ b/esp32s3/src/bus/dma.rs
+@@ -190,7 +190,13 @@ impl SocBus {
+         if self.periph.gpspi(host).dma_tx_pending.is_some() {
+             return;
+         }
++        // Keep GpSpi's pending FIFO in place until due: CMD.USR must remain set,
++        // receive registers/TRANS_DONE must not appear early, and duplicate USR
++        // writes must not restart it. A completed DMA never sets this deadline.
++        let fifo_deadline = if host == 2 { self.spi2_fifo_deadline } else { None };
++        if fifo_deadline.is_some_and(|deadline| self.cycles < deadline) { return; }
+         let Some(transfer) = self.periph.gpspi_mut(host).take_transfer() else { return };
++        if fifo_deadline.is_some() { self.spi2_fifo_deadline = None; }
+         // Chip select and command/data lines are GPIOs. The board must see their preceding edges
+         // before it receives the transaction.
+         if !self.periph.gpio.changes.is_empty() {
+@@ -210,6 +216,12 @@ impl SocBus {
+             self.board.spi_transfer(host, &transfer.tx, transfer.rx_len)
+         };
+         self.periph.gpspi_mut(host).finish_transfer(transfer, &rx);
++        if let Some(deadline) = fifo_deadline {
++            // Completion may be serviced by tick_impl, outside MMIO's before/
++            // after interrupt comparison. Let the machine observe TRANS_DONE.
++            self.irq_dirty = true;
++            if self.periph.spi2.log { eprintln!("[spi2-timing] fifo complete={} due={}", self.cycles, deadline); }
++        }
+     }
+ 
+     /// Collect one GP-SPI data phase (`host` 2 or 3) and its GDMA
+diff --git a/esp32s3/src/bus/tests.rs b/esp32s3/src/bus/tests.rs
+index 40a5864..d05a7a7 100644
+--- a/esp32s3/src/bus/tests.rs
++++ b/esp32s3/src/bus/tests.rs
+@@ -251,8 +251,10 @@ fn spi2_dma_without_a_bound_channel_aborts_and_accepts_cpu_commands() {
+         let events = Arc::new(Mutex::new(Vec::new()));
+         bus.board = Box::new(ProbeBoard { events: events.clone() });
+         bus.write32(SPI2 + 0x30, 0).unwrap();
++        bus.write32(SPI2 + 0xe8, 7).unwrap(); // PLL80, static enabled clock
+         bus.write32(SPI2 + 0x98, 0xa5).unwrap();
+         bus.write32(SPI2, 1 << 24).unwrap();
++        if timing { bus.tick(24); bus.flush_ticks(); } // eight FIFO clocks at 80 MHz
+         assert_eq!(bus.periph.spi2.transfers, 1);
+         assert_eq!(&*events.lock().unwrap(), &["spi:2:[a5]:0"]);
+     }
+@@ -1861,3 +1863,119 @@ fn mmio_write_delivers_pending_time_and_leaves_the_post_write_budget() {
+         assert_eq!(bus.periph.usb.int_raw & 2, raw, "write {reg:#x}={value}");
+     }
+ }
++
++// Pager FIFO timing: IDF 4.4.7 SPI_CLOCK/CMD/DMA_INT_*; independent
++// expectations use bit count / configured rate, never wire_source_cycles().
++fn timed_fifo_probe(bits: u32) -> (SocBus, Arc<Mutex<Vec<String>>>) {
++    let mut bus = SocBus::new(1024, 1024, [0; 6]);
++    let events = Arc::new(Mutex::new(Vec::new()));
++    bus.board = Box::new(ProbeBoard { events: events.clone() });
++    bus.spi2_timing = true;
++    bus.write32(SPI2 + 0xe8, 7).unwrap();
++    bus.write32(SPI2 + 0x0c, 0x000c_1001).unwrap(); // actual pager: 80 MHz / 4 / 2
++    bus.write32(SPI2 + 0x10, (1 << 27) | (1 << 28) | 1).unwrap();
++    bus.write32(SPI2 + 0x1c, bits - 1).unwrap();
++    bus.write32(SPI2 + 0x98, 0x4433_22a5).unwrap();
++    (bus, events)
++}
++
++#[test]
++fn timed_spi2_fifo_keeps_busy_receive_and_interrupt_pending() {
++    for bits in [8, 16, 31, 512] {
++        let (mut bus, events) = timed_fifo_probe(bits);
++        bus.write32(SPI2 + 0x34, 1 << 12).unwrap();
++        bus.write32(SPI2, 1 << 24).unwrap();
++        let due = u64::from(bits) * 24; // 240 MHz CPU / 10 MHz SPI
++        assert_eq!(bus.spi2_fifo_deadline, Some(due));
++        assert_ne!(bus.read32(SPI2).unwrap() & (1 << 24), 0);
++        assert_eq!(bus.read32(SPI2 + 0x98).unwrap(), 0x4433_22a5);
++        bus.tick(due as u32 - 1);
++        bus.flush_ticks();
++        assert_eq!(bus.next_deadline(), 1);
++        assert_eq!(bus.periph.spi2.transfers, 0);
++        assert!(!bus.periph.spi2.irq());
++        assert!(events.lock().unwrap().is_empty());
++        bus.irq_dirty = false;
++        bus.tick(1);
++        bus.flush_ticks();
++        assert_eq!(bus.periph.spi2.transfers, 1);
++        assert_eq!(bus.read32(SPI2).unwrap() & (1 << 24), 0);
++        assert_eq!(bus.read32(SPI2 + 0x98).unwrap() & 255, 0x50);
++        assert!(bus.periph.spi2.irq() && bus.irq_dirty);
++        assert!(bus.spi2_fifo_deadline.is_none());
++        assert_eq!(events.lock().unwrap().len(), 1);
++    }
++}
++
++#[test]
++fn timed_spi2_fifo_snapshots_payload_and_deadline_across_busy_writes() {
++    let (mut bus, events) = timed_fifo_probe(8);
++    bus.write32(SPI2, 1 << 24).unwrap();
++    bus.tick(37);
++    bus.write32(SPI2 + 0x98, 0x77).unwrap();
++    bus.write32(SPI2 + 0x0c, 1 << 31).unwrap(); // future transfer: 80 MHz
++    bus.write32(SPI2, 1 << 24).unwrap(); // ignored while current transfer busy
++    assert_eq!(bus.spi2_fifo_deadline, Some(192));
++    bus.tick(154);
++    assert!(events.lock().unwrap().is_empty());
++    bus.tick(1);
++    bus.flush_ticks();
++    assert_eq!(&*events.lock().unwrap(), &["spi:2:[a5]:1"]);
++    bus.write32(SPI2 + 0x38, 1 << 12).unwrap();
++    bus.write32(SPI2 + 0x98, 0x77).unwrap();
++    bus.write32(SPI2, 1 << 24).unwrap();
++    assert_eq!(bus.spi2_fifo_deadline, Some(216));
++    bus.tick(23);
++    assert_eq!(bus.periph.spi2.transfers, 1);
++    bus.tick(1);
++    bus.flush_ticks();
++    assert_eq!(&*events.lock().unwrap(), &["spi:2:[a5]:1", "spi:2:[77]:1"]);
++}
++
++#[test]
++fn timed_spi2_fifo_counts_header_dummy_and_duplex_phases_on_both_sources() {
++    for (gate, cpu_per_source) in [(7, 3), (3, 6)] {
++        for (duplex, wire_bits) in [(true, 68), (false, 100)] {
++            let (mut bus, events) = timed_fifo_probe(32);
++            bus.write32(SPI2 + 0xe8, gate).unwrap();
++            bus.write32(SPI2 + 0x0c, 1 << 12).unwrap(); // divider 2
++            bus.write32(SPI2 + 0x10, (1 << 31) | (1 << 30) | (1 << 29) | (1 << 28) | (1 << 27) | u32::from(duplex)).unwrap();
++            bus.write32(SPI2 + 0x14, (23 << 27) | 3).unwrap(); // 24 address, four dummy
++            bus.write32(SPI2 + 0x18, (7 << 28) | 0x2c).unwrap(); // eight command
++            bus.write32(SPI2, 1 << 24).unwrap();
++            let due = wire_bits * 2 * cpu_per_source;
++            bus.tick(due - 1);
++            bus.flush_ticks();
++            assert_ne!(bus.read32(SPI2).unwrap() & (1 << 24), 0);
++            assert!(events.lock().unwrap().is_empty());
++            bus.tick(1);
++            bus.flush_ticks();
++            assert_eq!(bus.periph.spi2.transfers, 1);
++            assert_eq!(events.lock().unwrap().len(), 1);
++        }
++    }
++}
++
++#[test]
++fn timed_spi2_fifo_reboot_discards_inflight_transfer() {
++    let (mut bus, events) = timed_fifo_probe(512);
++    bus.write32(SPI2, 1 << 24).unwrap();
++    bus.tick(100);
++    esp_soc::SocBus::reboot(&mut bus, [0; 6]);
++    bus.tick(13000);
++    bus.flush_ticks();
++    assert_eq!(bus.periph.spi2.transfers, 0);
++    assert!(bus.spi2_fifo_deadline.is_none());
++    assert!(events.lock().unwrap().is_empty());
++}
++
++#[test]
++fn spi2_fifo_timing_disabled_keeps_immediate_delivery() {
++    let (mut bus, events) = timed_fifo_probe(8);
++    bus.spi2_timing = false;
++    bus.write32(SPI2, 1 << 24).unwrap();
++    assert_eq!(bus.cycles, 0);
++    assert_eq!(bus.periph.spi2.transfers, 1);
++    assert!(bus.spi2_fifo_deadline.is_none());
++    assert_eq!(&*events.lock().unwrap(), &["spi:2:[a5]:1"]);
++}

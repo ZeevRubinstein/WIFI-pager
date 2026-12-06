@@ -1,0 +1,237 @@
+{
+  "status": "component_batch_applied_baseline_values_retained_for_comparison",
+  "date": "2026-12-04",
+  "unresolved": [],
+  "screen_assumptions": [
+    "Samsung DC-bias curves are typical at 25C and the stated AC test amplitude; they are not minimum production capacitance.",
+    "Linearly interpolate sorted DC-bias samples at the listed rail limit. Clamp positive capacitance changes to zero benefit.",
+    "Multiply the DC factor by the worst separate typical AC-amplitude factor between 10mVrms and 1Vrms, initial tolerance, 0.85 temperature factor, and an additional 0.90 engineering reserve.",
+    "The 10% reserve is a design allowance, not a manufacturer aging, lifetime or lot guarantee. Separate AC/DC/temperature effects are not proven independent; this arithmetic is a screening model only.",
+    "X5R and X7R specify +/-15% temperature variation at their rated conditions; combined biased-temperature behavior, very small ripple below 10mVrms, ESR and high-frequency behavior remain unqualified.",
+    "Rail screening points are 3.6V for the main supply, 4.25V battery, 4.5V VSYS, 5.5V USB, 3.0V LCD logic and 6.5V charge-pump output. These are design limits to verify, not measured voltages.",
+    "No capacitor selection is factory accepted. JLC catalog identity does not imply present stock, attrition availability or acceptance by PCBWay.",
+    "Keep the existing connected PCB candidates intact until the remaining resistor/diode selections are ready for a coherent CAD/BOM batch.",
+    "C34 C0G uses initial5% tolerance, retained typical DC/AC curves and a separate1% environmental reserve, not the class-II15% temperature/10% reserve. Compensation is also checked against R31; physical stability remains open."
+  ],
+  "groups": [
+    {
+      "model": "CL10B105KA8NNN",
+      "mpn": "CL10B105KA8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "current_value": "1u",
+      "proposed_value": "1u",
+      "voltage_by_reference": {
+        "C1": 3.6,
+        "C80": 5.5
+      },
+      "jlcpcb_code": "C29936",
+      "jlcpcb_catalog_status": "exact_catalog_identity_observed_2026_12_04",
+      "jlcpcb_stock_reserved": false,
+      "pcbway_status": "exact_procurement_acceptance_pending",
+      "screen_minimum_uF": null,
+      "criterion": "EN delay and raw USB input decoupling; nominal 1uF. Startup, leakage and inrush checks remain open.",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/CL10B105KA8NNNC/C29936",
+      "manufacturer_curve_url": "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL10B105KA8NNN"
+    },
+    {
+      "model": "CL21A106KAYNNN",
+      "mpn": "CL21A106KAYNNNE",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "current_value": "10u",
+      "proposed_value": "10u",
+      "voltage_by_reference": {
+        "C2": 3.6,
+        "C32": 3.6,
+        "C33": 3.6,
+        "C71": 3.6
+      },
+      "jlcpcb_code": "C15850",
+      "jlcpcb_catalog_status": "exact_catalog_identity_observed_2026_12_04",
+      "jlcpcb_stock_reserved": false,
+      "pcbway_status": "exact_procurement_acceptance_pending",
+      "screen_minimum_uF": null,
+      "criterion": "ESP32/motor nominal reservoirs and TPS63000 output pair; TI SLVS520C 8.2.2.3.2 recommends 15uF NOMINAL total, not 15uF effective.",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/CL21A106KAYNNNE/C15850",
+      "manufacturer_curve_url": "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21A106KAYNNN"
+    },
+    {
+      "model": "CL21A226MAYNNN",
+      "mpn": "CL21A226MAYNNNE",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "current_value": "10u",
+      "proposed_value": "22u",
+      "voltage_by_reference": {
+        "C21": 4.25,
+        "C22": 4.5,
+        "C30": 4.5
+      },
+      "jlcpcb_code": "C602037",
+      "jlcpcb_catalog_status": "exact_catalog_identity_observed_2026_12_04",
+      "jlcpcb_stock_reserved": false,
+      "pcbway_status": "exact_procurement_acceptance_pending",
+      "screen_minimum_uF": 4.7,
+      "criterion": "Engineering effective-capacitance screen based on the 4.7uF lower nominal recommendation at BQ24074 BAT/OUT (SLUS810N pin table) and TPS63000 input (SLVS520C 8.2.2.3.1). Applies additional margin beyond the nominal recommendation.",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/CL21A226MAYNNNE/C602037",
+      "manufacturer_curve_url": "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21A226MAYNNN"
+    },
+    {
+      "model": "CL10B104KB8NNN",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "current_value": "100n",
+      "proposed_value": "100n",
+      "voltage_by_reference": {
+        "C3": 3.6,
+        "C4": 1.3,
+        "C5": 1.6,
+        "C50": 3.6
+      },
+      "jlcpcb_code": "C1591",
+      "jlcpcb_catalog_status": "exact_catalog_identity_observed_2026_12_04",
+      "jlcpcb_stock_reserved": false,
+      "pcbway_status": "exact_procurement_acceptance_pending",
+      "screen_minimum_uF": null,
+      "criterion": "Nominal 100nF decoupling or ADC filtering; no manufacturer-guaranteed effective minimum derived here.",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/CL10B104KB8NNNC/C1591",
+      "manufacturer_curve_url": "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL10B104KB8NNN"
+    },
+    {
+      "model": "CL21A475KAQNNN",
+      "mpn": "CL21A475KAQNNNE",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "current_value": "4.7u",
+      "proposed_value": "4.7u",
+      "voltage_by_reference": {
+        "C20": 5.5
+      },
+      "jlcpcb_code": "C1779",
+      "jlcpcb_catalog_status": "exact_catalog_identity_observed_2026_12_04",
+      "jlcpcb_stock_reserved": false,
+      "pcbway_status": "exact_procurement_acceptance_pending",
+      "screen_minimum_uF": 1.0,
+      "criterion": "Conservative effective input screen based on BQ24074 nominal 1..10uF IN bypass recommendation; after upstream input limiter.",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/CL21A475KAQNNNE/C1779",
+      "manufacturer_curve_url": "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21A475KAQNNN"
+    },
+    {
+      "model": "CL21B104KBCNNN",
+      "mpn": "CL21B104KBCNNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "current_value": "100n",
+      "proposed_value": "100n",
+      "voltage_by_reference": {
+        "C31": 4.5,
+        "C40": 5.5,
+        "C41": 2.6,
+        "C42": 5.5,
+        "C62": 3,
+        "C63": 3,
+        "C70": 4.3
+      },
+      "jlcpcb_code": "C1711",
+      "jlcpcb_catalog_status": "exact_catalog_identity_observed_2026_12_04",
+      "jlcpcb_stock_reserved": false,
+      "pcbway_status": "exact_procurement_acceptance_pending",
+      "screen_minimum_uF": null,
+      "criterion": "Nominal 100nF bypass; motor flyback transient included as a provisional 4.3V screen, not measured.",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/CL21B104KBCNNNC/C1711",
+      "manufacturer_curve_url": "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21B104KBCNNN"
+    },
+    {
+      "model": "CL21B105KBFNNN",
+      "mpn": "CL21B105KBFNNNE",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "current_value": "1u",
+      "proposed_value": "1u",
+      "voltage_by_reference": {
+        "C60": 3.6,
+        "C61": 3,
+        "C65": 6.5
+      },
+      "jlcpcb_code": "C28323",
+      "jlcpcb_catalog_status": "exact_catalog_identity_observed_2026_12_04",
+      "jlcpcb_stock_reserved": false,
+      "pcbway_status": "exact_procurement_acceptance_pending",
+      "screen_minimum_uF": 0.47,
+      "criterion": "TLV757P effective input/output must exceed 0.47uF; TPS60230 output minimum 0.47uF. C65 uses conservative 6.5V screening point.",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/CL21B105KBFNNNE/C28323",
+      "manufacturer_curve_url": "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21B105KBFNNN"
+    },
+    {
+      "model": "CL21A225KBQNNN",
+      "mpn": "CL21A225KBQNNNE",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "current_value": "1u",
+      "proposed_value": "2.2u",
+      "voltage_by_reference": {
+        "C64": 3.6
+      },
+      "jlcpcb_code": "C377773",
+      "jlcpcb_catalog_status": "exact_catalog_identity_observed_2026_12_04",
+      "jlcpcb_stock_reserved": false,
+      "pcbway_status": "exact_procurement_acceptance_pending",
+      "screen_minimum_uF": 1.0,
+      "criterion": "TPS60230 recommended operating conditions list Ci minimum 1uF; select more nominal capacitance to retain screening headroom.",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/CL21A225KBQNNNE/C377773",
+      "manufacturer_curve_url": "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21A225KBQNNN"
+    },
+    {
+      "model": "CL21B474KBFNNN",
+      "mpn": "CL21B474KBFNNNE",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "current_value": "470n",
+      "proposed_value": "470n",
+      "voltage_by_reference": {
+        "C66": 3.6,
+        "C67": 3.6
+      },
+      "jlcpcb_code": "C13967",
+      "jlcpcb_catalog_status": "exact_catalog_identity_observed_2026_12_04",
+      "jlcpcb_stock_reserved": false,
+      "pcbway_status": "exact_procurement_acceptance_pending",
+      "screen_minimum_uF": 0.22,
+      "criterion": "TPS60230 recommended operating conditions list flying capacitance minimum 0.22uF. Low ESR and switched-waveform behavior still require validation.",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/CL21B474KBFNNNE/C13967",
+      "manufacturer_curve_url": "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21B474KBFNNN"
+    },
+    {
+      "model": "CL10B103KB8NNN",
+      "mpn": "CL10B103KB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "current_value": "10n",
+      "proposed_value": "10n",
+      "voltage_by_reference": {
+        "CK1": 3.6,
+        "CK2": 3.6,
+        "CK3": 3.6,
+        "CK4": 3.6
+      },
+      "jlcpcb_code": "C1589",
+      "jlcpcb_catalog_status": "exact_catalog_identity_observed_2026_12_04",
+      "jlcpcb_stock_reserved": false,
+      "pcbway_status": "exact_procurement_acceptance_pending",
+      "screen_minimum_uF": null,
+      "criterion": "Nominal key RC filtering; button debounce is handled by firmware.",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/CL10B103KB8NNNC/C1589",
+      "manufacturer_curve_url": "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL10B103KB8NNN"
+    },
+    {
+      "model": "CL21C390JBANNN",
+      "mpn": "CL21C390JBANNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "current_value": "3.9p",
+      "proposed_value": "39p",
+      "voltage_by_reference": {
+        "C34": 3.6
+      },
+      "jlcpcb_code": "C296723",
+      "jlcpcb_catalog_status": "exact_catalog_identity_observed_2026_12_04",
+      "jlcpcb_stock_reserved": false,
+      "pcbway_status": "exact_procurement_acceptance_pending",
+      "screen_minimum_uF": null,
+      "criterion": "TPS63000 2.2us/R31 recommendation gives39.286pF for56k.39pF5% C0G selected;1% environmental reserve and physical loop stability remain engineering assumptions.",
+      "jlcpcb_url": "https://jlcpcb.com/partdetail/CL21C390JBANNNC/C296723",
+      "manufacturer_curve_url": "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21C390JBANNN"
+    }
+  ]
+}

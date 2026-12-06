@@ -1,0 +1,152 @@
+{
+  "revision": "Plastics R2 WORK IN PROGRESS",
+  "checked_date_local": "2026-12-05",
+  "scope": "Reuses the R1 hardware specifications; new quantities cover the internal battery retainers. Stock and delivery have NOT been reverified. Both PCB BOMs remain unchanged.",
+  "items": [
+    {
+      "id": "H01",
+      "part": "Wurth Elektronik 970060244",
+      "qty_per_pager": 3,
+      "qty_five": 15,
+      "spec": "M2 female/female, fully through threaded, length 6 mm, 4 mm across flats, nickel-plated brass",
+      "use": "Front frame to PCB datum; opposed case screws engage metal",
+      "source": "https://www.we-online.com/components/products/datasheet/970060244.pdf",
+      "prior_sourcing_note": "Exact manufacturer drawing checked; checkout stock and Israel delivery not checked",
+      "sourcing": "Historical R1 source/specification only. Current availability, shipping and actual fit remain to be confirmed."
+    },
+    {
+      "id": "H02",
+      "part": "Vital Parts HSC912-M2-6-A4",
+      "qty_per_pager": 7,
+      "qty_five": 35,
+      "spec": "DIN 912 M2 x 6 mm fully threaded socket cap screw, pitch 0.4, head diameter 3.8 mm, head height 2 mm, 1.5 mm hex",
+      "use": "Three front/frame screws plus four battery-retainer screws (two per retainer). All M2 x 6 socket-cap, measured under head.",
+      "source": "https://www.vital-parts.co.uk/socket-cap-screws-din-912/13002-hsc912-m2-6-a4",
+      "prior_sourcing_note": "Supplier product page lists stock; Israel delivery not checked",
+      "sourcing": "Historical R1 source/specification only. Current availability, shipping and actual fit remain to be confirmed."
+    },
+    {
+      "id": "H03",
+      "part": "Spaenaur 373-112",
+      "qty_per_pager": 3,
+      "qty_five": 15,
+      "spec": "DIN 912 M2 x 12 mm fully threaded A2 stainless socket cap screw, pitch 0.4, head diameter 3.8 mm, head height 2 mm, 1.5 mm hex",
+      "use": "Back cover to H01 through existing PCB holes; no self-tapping screw",
+      "source": "https://spaenaur.com/products/373-112",
+      "prior_sourcing_note": "Exact product dimensions checked; supplier stock requires sign-in, not confirmed",
+      "sourcing": "Historical R1 source/specification only. Current availability, shipping and actual fit remain to be confirmed."
+    },
+    {
+      "id": "H04",
+      "part": "M. Wilhelmsen OR1.5000200S",
+      "qty_per_pager": 3,
+      "qty_five": 15,
+      "spec": "Silicone 70 Shore A O-ring, 2 mm ID x 1.5 mm cross-section, 5 mm nominal OD",
+      "use": "Compliant insulating clamp between PCB back and rear bosses",
+      "source": "https://ehandel.mw.dk/en/o-ring-2x15-silicone-",
+      "prior_sourcing_note": "Supplier lists stock; force, compression set and delivered dimensional tolerance need actual-part qualification",
+      "sourcing": "Historical R1 source/specification only. Current availability, shipping and actual fit remain to be confirmed."
+    },
+    {
+      "id": "H05",
+      "part": "Lee Spring CIM020CA 01S",
+      "qty_per_pager": 4,
+      "qty_five": 20,
+      "spec": "Stainless compression spring: 2.7 mm OD, 0.2 mm wire, 5.4 mm free length, 1.3 mm solid height, current catalog rate 0.252 N/mm",
+      "use": "One captive return spring around each key stem",
+      "source": "https://www.leespring.com/compression-springs/1",
+      "prior_sourcing_note": "Exact catalog row verified; old catalog gives a different rate (0.19 N/mm). Order confirmation and actual force remain pending; no generic spring substitution.",
+      "sourcing": "Historical R1 source/specification only. Current availability, shipping and actual fit remain to be confirmed."
+    },
+    {
+      "id": "H06",
+      "part": "CNC Kitchen TC-M2x3.0",
+      "qty_per_pager": 8,
+      "qty_five": 40,
+      "spec": "M2 heat-set insert, 3 mm length, 3.6 mm maximum OD; manufacturer 3.2 mm pilot, minimum wall 1.3 mm",
+      "use": "Four key travel stops plus four BLIND battery-retainer bosses. Battery inserts enter from inside the rear shell and finish flush at Z=17.4 mm; do not push beyond 3 mm depth.",
+      "source": "https://cnckitchen.store/products/heat-set-insert-m2-x-3-100-pieces",
+      "drawing": "https://cnckitchen.com/s/CNCKitchen_Heat-Set-Insert-Dimensions-and-Design-Guidelines.pdf",
+      "prior_sourcing_note": "Exact part/drawing verified; page has mixed stock text, checkout availability not confirmed",
+      "sourcing": "Historical R1 source/specification only. Current availability, shipping and actual fit remain to be confirmed."
+    },
+    {
+      "id": "H07",
+      "part": "Vital Parts SS913-M2-8-A2",
+      "qty_per_pager": 4,
+      "qty_five": 20,
+      "spec": "DIN 913 / ISO 4026 flat-point M2 x 8 mm grub screw, pitch 0.4, 0.9 mm hex socket, A2 stainless",
+      "use": "Individually adjustable positive travel stop, bearing on H09; do not use cone or cup point",
+      "source": "https://www.vital-parts.co.uk/socket-grub-screw-flat-din-913/23084-ss913-m2-8-a2",
+      "prior_sourcing_note": "Supplier lists availability within two days; delivery not confirmed",
+      "sourcing": "Historical R1 source/specification only. Current availability, shipping and actual fit remain to be confirmed."
+    },
+    {
+      "id": "H08",
+      "part": "Dibolt 23426.020.000",
+      "qty_per_pager": 4,
+      "qty_five": 20,
+      "spec": "DIN 934 M2 A2 full nut, 4 mm across flats, 1.6 mm thick, pitch 0.4",
+      "use": "Mechanical jam nut locks each H07; no liquid threadlocker against PLA",
+      "source": "https://dibolt.co.uk/products/m2-hexagon-full-nuts-black-stainless-steel-a2-304-din-934/",
+      "prior_sourcing_note": "Supplier lists available; Israel delivery not checked",
+      "sourcing": "Historical R1 source/specification only. Current availability, shipping and actual fit remain to be confirmed."
+    },
+    {
+      "id": "H09",
+      "part": "Cut from K&S 16402 brass sheet",
+      "qty_per_pager": 4,
+      "qty_five": 20,
+      "spec": "Each pad 3.0 x 2.0 x 0.254 mm, deburred flat. Source sheet 0.010 inch brass. One sheet is enough for all five devices and spares.",
+      "use": "Recessed load-spreading/wear pad under each adjustable stop; bond with H10",
+      "source": "https://ksmetals.com/collections/all-products-1?page=4",
+      "local_source": "https://hobbytech.co.il/product-category/products-manufacturers/ks-metals/ks-brass-sheet-metal/",
+      "prior_sourcing_note": "Manufacturer lists 16402 in stock; local seller lists 0.010 inch brass sheet. Verify thickness before cutting.",
+      "sourcing": "Historical R1 source/specification only. Current availability, shipping and actual fit remain to be confirmed."
+    },
+    {
+      "id": "H10",
+      "part": "3M 9472LE transfer adhesive",
+      "qty_per_pager": 1,
+      "qty_five": 5,
+      "spec": "0.132 mm nominal thickness without liner. One cut set = two 48.6 x 1.4 mm LCD strips, two 39.9 x 1.4 mm LCD strips, four 3 x 2 mm key-pad patches.",
+      "use": "LCD perimeter bond and H09 pad bonding; cut template supplied",
+      "source": "https://www.3msverige.se/3M/sv_SE/p/dc/v000269411/",
+      "prior_sourcing_note": "Material identified; small-sheet/roll supplier and bond to actual printed PLA/glass require qualification",
+      "sourcing": "Historical R1 source/specification only. Current availability, shipping and actual fit remain to be confirmed."
+    },
+    {
+      "id": "H12",
+      "part": "Rogers PORON 4790-92-09020-04",
+      "qty_per_pager": 1,
+      "qty_five": 5,
+      "spec": "Nominal 0.51 mm foam; cut 8 x 4 mm, plain unlined side toward motor. Retention pad in frame pocket; verify actual motor working height before fitting.",
+      "use": "Motor cushion; a compressed nominal 0.3 mm space is reserved. Motor contact preload remains unqualified.",
+      "source": "https://www.szxinst.com/product/4790-92-09020-04-p-extra-soft-slow-rebound-poron-foam-sheet",
+      "prior_sourcing_note": "Converter identifies exact Rogers material; small-quantity stock and motor force not confirmed. Do not replace with solid silicone of the same thickness.",
+      "sourcing": "Historical R1 source/specification only. Current availability, shipping and actual fit remain to be confirmed."
+    },
+    {
+      "id": "T01",
+      "part": "Vital Parts HSC912-M2-4-A2",
+      "qty_per_pager": 0,
+      "qty_five": 3,
+      "spec": "DIN 912 M2 x 4 mm fully threaded A2 socket cap screw, 1.5 mm hex",
+      "use": "Three reusable temporary PCB calibration screws, removed before fitting the back cover",
+      "source": "https://www.vital-parts.co.uk/socket-cap-screws-din-912/13095-hsc912-m2-4-a2",
+      "prior_sourcing_note": "Supplier lists availability within two days; delivery not confirmed",
+      "sourcing": "Historical R1 source/specification only. Current availability, shipping and actual fit remain to be confirmed."
+    }
+  ],
+  "tools": [
+    "1.5 mm and 0.9 mm hex drivers",
+    "4 mm wrench or fine pliers for standoffs/jam nuts with PCB removed",
+    "temperature-controlled soldering iron with M2 insert tip",
+    "pin vise with 2.1 mm drill/reamer, used only if coupon requires it",
+    "digital caliper, feeler gauges, magnifier",
+    "fine metal shears and deburring file for brass pads",
+    "sharp knife and cutting mat for transfer film",
+    "multimeter for actual switch closure tests"
+  ],
+  "procurement_note": "No battery straps. No hardware ordered. Do not print or assemble this intermediate design. Motor pad and battery contact/anti-rattle lining remain unqualified; no replacement battery pack is selected."
+}

@@ -1,0 +1,37 @@
+{
+  "scope":"Exact names already specified in the schematic. Selection does not establish electrical, stock or assembly qualification.",
+  "manufacturers": {
+    "AO3400A":"Alpha & Omega Semiconductor",
+    "BQ24074RGTR":"Texas Instruments",
+    "ESP32-S3-MINI-1-N8":"Espressif Systems",
+    "EVQPLHA15":"Panasonic",
+    "FH12-50S-0.5SH(55)":"Hirose Electric",
+    "LM4040C25IDBZR":"Texas Instruments",
+    "S2B-PH-SM4-TB(LF)(SN)":"JST",
+    "SM02B-SRSS-TB(LF)(SN)":"JST",
+    "SN74LVC244APWR":"Texas Instruments",
+    "TLV7042DDFR":"Texas Instruments",
+    "TLV75728PDBVR":"Texas Instruments",
+    "TPD2E2U06DRLR":"Texas Instruments",
+    "TPS22950YBHR":"Texas Instruments",
+    "TPS60230RGTR":"Texas Instruments",
+    "TPS63000DRCR":"Texas Instruments",
+    "TUSB320LAIRWBR":"Texas Instruments",
+    "USB4105-GF-A":"Global Connector Technology",
+    "XFL4020-222MEC":"Coilcraft",
+    "Z4TH3B0791626":"KOTL"
+  },
+  "assembly_notes": {
+    "U1":"Exact N8 integrated-antenna module; no 1U or PSRAM substitution. X-ray/process review and antenna edge tolerance required.",
+    "U3":"Exposed pad includes four 0.20 mm thermal holes. Agree paste/tenting/fill process and inspect soldering.",
+    "U10":"Exact TPS22950YBHR; TPS22950C is electrically incompatible with the low-current function. Six balls, 0.4 mm pitch, NSMD lands; ENIG and stencil/process review required.",
+    "J1":"This row buys the PCB battery connector only; it does not include a cell, protection circuit or cable.",
+    "J2":"This row buys the PCB thermistor connector only; the cell-contact probe and harness are separate.",
+    "J3":"SMT connector with four plated through-hole shell tabs; quote soldering of the tabs explicitly.",
+    "J4":"Exact bottom-contact FH12-50S-0.5SH(55); do not substitute FH12A. Physical pad numbering is preserved. Panel fitting is a separate operation.",
+    "M1":"DNP for PCBA. Spring-contact motor must be installed with the case retention/preload mechanism; no reflow or solder paste. Include five motors in complete-device procurement."
+  },
+  "copper_only_references":["TP1","TP2","TP3","TP4","TP5","TP6"],
+  "schematic_only_references":["J90","J91"],
+  "mechanical_board_references":["H1","H2","H3"]
+}

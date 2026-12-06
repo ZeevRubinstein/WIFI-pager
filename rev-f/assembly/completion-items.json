@@ -1,0 +1,32 @@
+{
+  "scope":"Items and operations beyond the factory-fitted components. Quantities are per complete pager unless marked shared. Unknown prices stay unknown.",
+  "items":[
+    {"id":"LCD1","description":"Bare 2.4-inch IPS panel, no touch/controller PCB","candidate_mpn":"ER-TFT024IPS-3","manufacturer":"EastRising","quantity_per_pager":1,"status":"provisional_panel_not_qualified_at_both_factories","source":"https://www.buydisplay.com/2-4-inch-ips-240x320-tft-lcd-display-capacitive-touch-screen","open":"Exact flex dimensions, bend limits, real mating/readability and procurement/fitting acceptance"},
+    {"id":"BAT1","description":"Protected 1S 4.2 V lithium battery pack","candidate_mpn":null,"quantity_per_pager":1,"status":"exact_pack_not_selected","open":"Capacity for 16 h; 62 x 34 x 5 mm reservation only; charging >=270 mA; discharge/transient rating; protection; connector polarity; battery carriage to Israel. JLC consignment does not accept batteries."},
+    {"id":"BAT-HARNESS","description":"Battery leads, keyed mating housing and crimp contacts","candidate_mpn":null,"quantity_per_pager":1,"status":"not_selected","open":"May be included with selected pack; reconcile that before costing. Verify lead exit, wire length, gauge, polarity and fit with J1."},
+    {"id":"NTC1","description":"Cell-contact temperature probe","candidate_mpn":"SEMITEC 103AT family; suffix pending","quantity_per_pager":1,"status":"exact_probe_not_selected","open":"Exact R-T tolerances, lead/insulation construction, cell attachment and trip tests"},
+    {"id":"NTC-HARNESS","description":"Two-wire thermistor harness mating J2","candidate_mpn":null,"quantity_per_pager":1,"status":"not_selected","open":"Housing/contacts, crimps, insulation, length and strain relief; may be included in probe assembly"},
+    {"id":"CASE-FRONT","description":"Printed front shell","quantity_per_pager":1,"artifact":"rev-f/mechanical/draft-stl/front-print.stl","status":"draft_mesh_not_print_released","open":"Full populated-PCBA fit, panel retention, key mechanism, tolerances, slicing and physical fit"},
+    {"id":"CASE-REAR","description":"Printed rear shell","quantity_per_pager":1,"artifact":"rev-f/mechanical/draft-stl/rear-print.stl","status":"draft_mesh_not_print_released","open":"Battery, harness, motor and screw integration; slicing and physical fit"},
+    {"id":"KEYCAPS","description":"Four distinct guided keycaps","quantity_per_pager":4,"status":"geometry_unfinished","open":"Guides, return, travel stops, off-axis press and print orientation"},
+    {"id":"CASE-SCREWS","description":"Fasteners through the three current PCB/support positions","quantity_per_pager":3,"status":"exact_screws_and_closure_not_selected","open":"Diameter/length/head/thread/engagement and torque; quantity follows the current three-support draft"},
+    {"id":"LCD-RETENTION","description":"LCD gasket or adhesive retention set","quantity_per_pager":1,"status":"not_selected","open":"Exact material, thickness, bezel clearance and load on glass/flex"},
+    {"id":"BAT-RETENTION","description":"Battery retention and electrical insulation set","quantity_per_pager":1,"status":"not_selected","open":"Pack clearance, swelling allowance, movement and removal method"},
+    {"id":"NTC-ATTACHMENT","description":"Thermistor-to-cell thermal attachment and insulation","quantity_per_pager":1,"status":"not_selected","open":"Thermal lag/contact and electrical isolation"},
+    {"id":"MOTOR-RETENTION","description":"Spring-contact motor retention and preload mechanism","quantity_per_pager":1,"status":"geometry_unfinished","open":"May be integrated into the shell; maintain spring preload and rotating clearance. Motor itself is M1 in the schematic BOM, not an additional motor here."}
+  ],
+  "operations":[
+    "Fabricate five PCBs and assemble all five with the same approved BOM; do not quote five bare boards plus one assembled board",
+    "Price panel supply and flex insertion separately; J4 assembly is not panel fitting",
+    "Install motor, battery/probe harnesses, insulation/retention, keys and shell fasteners",
+    "Program the validated firmware and provision five unique device identities; inject up to ten Wi-Fi profiles privately, not in supplier files",
+    "Perform documented power, charging, display/key/haptic, Wi-Fi and five-inbox end-to-end acceptance tests",
+    "Itemize shipping, batteries and taxes to Israel, plus assembly setup, stencil, X-ray, tooling, attrition and procurement minimums"
+  ],
+  "shared_validation_equipment_unpriced":[
+    "ESP32 development board and exact panel/connector breakout for initial firmware/interface tests",
+    "Current-limited bench supply, multimeter/current logging, USB source/cable tests and access to an oscilloscope",
+    "Programming/test fixture and any harness soldering/crimping tools",
+    "Printer availability, filament, sample coupons and failed-print allowance"
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "reviewed_utc": "2026-12-06T16:43:58.170504+00:00",
+  "scope": "Initial public-source publication; no manufacturing or print release",
+  "host_checks": {
+    "status": "pass",
+    "finished_utc": "2026-12-06T16:43:02.005790+00:00",
+    "scope": "Host firmware logic and Mac API; not target MCU or hardware qualification",
+    "checks": [
+      {
+        "name": "keys-compile",
+        "exit_code": 0
+      },
+      {
+        "name": "keys",
+        "exit_code": 0
+      },
+      {
+        "name": "power-compile",
+        "exit_code": 0
+      },
+      {
+        "name": "power",
+        "exit_code": 0
+      },
+      {
+        "name": "power_monitor-compile",
+        "exit_code": 0
+      },
+      {
+        "name": "power_monitor",
+        "exit_code": 0
+      },
+      {
+        "name": "provision",
+        "exit_code": 0
+      },
+      {
+        "name": "usb-control",
+        "exit_code": 0
+      },
+      {
+        "name": "off-control",
+        "exit_code": 0
+      },
+      {
+        "name": "backend",
+        "exit_code": 0
+      }
+    ]
+  },
+  "backend_checks": [
+    {
+      "name": "node-version",
+      "status": "pass"
+    },
+    {
+      "name": "renderer-build",
+      "status": "pass"
+    },
+    {
+      "name": "units",
+      "status": "pass"
+    },
+    {
+      "name": "legacy-http",
+      "status": "pass"
+    },
+    {
+      "name": "legacy-tls",
+      "status": "pass"
+    },
+    {
+      "name": "five-device-http",
+      "status": "pass"
+    }
+  ],
+  "secret_scan": {
+    "tool": "gitleaks 8.30.1",
+    "result": "no findings",
+    "scope": "Published source and commit, with narrowly scoped SHA-256 file-hash false-positive exclusions"
+  },
+  "syntax": {
+    "python_sources_parsed": 272
+  },
+  "technical_tables": {
+    "jlc": {
+      "bom_lines": 49,
+      "placements": 105,
+      "cpl_rows": 105,
+      "U4": "TLV7042DDFR"
+    },
+    "pcbway": {
+      "bom_lines": 49,
+      "placements": 105,
+      "cpl_rows": 105,
+      "U4": "TLV7042DDFR"
+    }
+  },
+  "unchanged_pcb_and_firmware_sha256": {
+    "firmware/tests/provision_test.py": "9e3991a2f586023412344a7995e321f50add6e1e244b1777f2e60cad951114f4",
+    "firmware/src/main.cpp": "77d6c81543d086176c0a140c7236093430ccb2dc776644f579b0cb15d9891636",
+    "firmware/src/transport.h": "7c22b165647a31c382c3fe463e16be660d4771f7a47c643f4621c21af0adbb9a",
+    "firmware/src/off_control.h": "725f7ae02b36ddf91a7784056b80a09035e5c30f74eda531161f2be67eaacc73",
+    "firmware/src/off_control.cpp": "df11badb7ec9b2923d0696f47547e389a2e80e267c362a680a0508b354679d16",
+    "firmware/src/display.h": "15dc1eaf0198674e9a3090dcd5e4cd8545272fafa32ba9fdcb53544ac153f487",
+    "design-studies/compact-radio/electronics/Pager-Compact-direct-jlc.kicad_pcb": "c940b2de37539f62fca2e282671130d3b91a122d86dfdffde184d4df2e8f8379",
+    "firmware/tests/keys.cpp": "9a5265a00227a662e3ae7219630fb7d9ff2fb5529c8466ffdd236e40a8a81305",
+    "firmware/src/power_policy.h": "83a73fedb862418e327acce478e9e64019ed1af9cbd9ad07797ec865a6d76174",
+    "firmware/src/power_control.h": "d480e621f1fb57645a03107c2a296e374cc5dda7d4627e77752707de236dbf2c",
+    "firmware/src/config.h": "7ca9f89974e13ccc4810a0d5f360b7217136c18f74afa63de1bc0df7ef337b0d",
+    "firmware/partitions.csv": "ea456076fee3aa5c1b9df5c857f703163c05308f7c9b4c53a1efbe44754665cb",
+    "firmware/src/keys.h": "ba44af0743bbdfb78c03818f2edef9dd3b559e1584e8c04cc58df4ef24068329",
+    "firmware/tests/power.cpp": "192363ee158e10df52276058d4730ec5634726666fd18191f8620b40d828b1e6",
+    "firmware/platformio.ini": "e029d9482bb05dec4274b313112159aad48a497732d4cd7f696dfc1068dae003",
+    "firmware/provision.py": "74b3044e6e7469c47ae4061c0b6a26374826e5c217190d7c6104bb6e9c0a35d3",
+    "design-studies/compact-radio/electronics/Pager-Compact-direct-pcbway.kicad_pcb": "7f19119323972dc0605799c7471bb73d8ad1c8a7b278b348393ac2a13b7b190d",
+    "firmware/tests/power_monitor.cpp": "8b1b614e9c099ba967ef6f11dec429f75b448a1b6e6e1fc3942c36e5b74ea3aa",
+    "firmware/src/board.h": "6ed4fe0292075648314ad2cd217127f201300eaae283c5e8dd21917aac03607e",
+    "firmware/src/power_control.cpp": "f215ae5145cca19b24a25bfbbd067d1d68946910df88c39008f168507e7b92df",
+    "firmware/src/power_monitor.cpp": "b1448bc0946f2c48f1bf4f7570a8a26e4aabc9f0535352540edffdbe2eb66e8d",
+    "firmware/src/transport.cpp": "8f8e9e554e9a4b9b9228857db4a807ad1239a75dbc4df98cca67dc56f4238431",
+    "firmware/src/power_monitor.h": "454730684a0b39aee6acd4babb888405ea48302c5bcdeab0830dd67eb6b716e4"
+  },
+  "excluded": "Private runtime/vendor files, downloaded models/CAD, generated outputs, tools and history; see REPOSITORY.md",
+  "full_circuit_requalified": false,
+  "enclosure_released": false
+}

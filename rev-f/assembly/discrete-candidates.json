@@ -1,0 +1,56 @@
+{
+  "status": "exact_D3_and_C34_selections_applied_physical_and_factory_qualification_open",
+  "date": "2026-12-04",
+  "D3": {
+    "manufacturer": "MDD (Microdiode Semiconductor)",
+    "MPN": "SS14",
+    "jlcpcb_code": "C2480",
+    "jlcpcb_url": "https://jlcpcb.com/partdetail/SS14/C2480",
+    "datasheet": "references/shortlist/MDD-SS14.pdf",
+    "datasheet_revision": "2025A5",
+    "source": "Manufacturer-authored PDF retrieved from JLCPCB public C2480 datasheet link",
+    "package": "DO-214AC/SMA",
+    "VRRM_V": 40,
+    "average_forward_A": 1,
+    "surge_A_8p3ms_half_sine": 25,
+    "VF_max_V_at_1A_25C": 0.55,
+    "IR_max_A_at_40V_25C": 0.0003,
+    "IR_max_A_at_40V_100C": 0.01,
+    "body_max_LWH_mm": [
+      4.5,
+      2.8,
+      2.45
+    ],
+    "overall_length_max_mm": 5.3,
+    "polarity": "Band is cathode; current exported netlist D3.1 K=+3V3,D3.2 A=MOTOR_N checked",
+    "open": [
+      "Reconcile native SMA land pattern and full populated case height",
+      "Verify actual flyback current/energy and thermal behavior; published typical thermal resistance uses much larger copper than this board",
+      "High-temperature reverse-leakage and motor-off power-budget qualification",
+      "Factory sourcing and accepted placement/stencil drawings from both vendors"
+    ]
+  },
+  "C34": {
+    "baseline_value": "3.9p",
+    "value": "39p",
+    "package": "0805",
+    "MPN": "CL21C390JBANNNC",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "jlcpcb_code": "C296723",
+    "jlcpcb_url": "https://jlcpcb.com/partdetail/CL21C390JBANNNC/C296723",
+    "source": "references/shortlist/capacitors/CL21C390JBANNN.html",
+    "body_max_LWH_mm": [
+      2.1,
+      1.35,
+      0.75
+    ],
+    "status": "Applied with R31=56k,R32=10k. Catalog stock observed; not reserved or accepted by PCBWay. Physical loop stability remains open."
+  },
+  "input_hashes": {
+    "references/shortlist/MDD-SS14.pdf": "1c2e8ca38c0a1afef95e4e329afc215094264244d161999f40765f5ef79d5720",
+    "references/shortlist/discretes/C2480.html": "974449116fcb266d825495a80e936d6d11f233a33fb078dfbfe62ab044d869dd",
+    "references/shortlist/discretes/C296723.html": "b6bb0718c175f171ea39a52aabd4beb10ddbe41b20f8fe747fc6dee9ba94ac06",
+    "references/shortlist/capacitors/CL21C390JBANNN.html": "934ec460ce4fe3624c245d81515fba935eebfb2a43947c255465372565801619",
+    "rev-f/electronics/display-integrated.net.xml": "7bd54fed802a493c9b4590a71c4439a361f93448da4eab11e9642f80c5f1a078"
+  }
+}

@@ -1,0 +1,73 @@
+* Authored functional envelopes, NOT manufacturer SPICE models.
+* Scope: room-temperature steady-state USB current policy and external U4 cutoff.
+* No safety timer, charge termination/recharge latch, thermal loop, short-circuit
+* protection, switching ripple, RF load, or component tolerance claim.
+* BQ24074: TI SLUS810N sections 8.5/9.3: 75uA TS, 0.3/2.1V TS window,
+* 4.2V battery CV, 4.4V OUT, 890/Riset charge and 1525/Rilim input limit.
+.subckt BQ24074_FUNCTIONAL TS BAT BAT2 CE EN2 EN1 PG GND CHG OUT OUT2 ILIM IN TMR ITERM ISET EP
+Vset ISET GND 1
+Vlim ILIM GND 1
+Bpresent present GND V={IF(V(IN,GND)>3.3 & V(IN,GND)<10.5 & V(IN,BAT)>.08,1,0)}
+Bactive active GND V={IF(V(present,GND)>.5 & (V(EN1,GND)<1.4 | V(EN2,GND)<1.4),1,0)}
+Bts GND TS I={IF(V(present,GND)>.5,75u,0)}
+Rtsleak TS GND 1e12
+Blimit limit GND V={IF(V(EN2,GND)>1.4,IF(V(EN1,GND)>1.4,0,-1525*I(Vlim)),IF(V(EN1,GND)>1.4,.475,.095))}
+* Input pass FET, output regulation, DPPM reduction and battery supplement.
+* Finite slopes are behavioral approximations; no startup/loop-stability claim.
+Bpath IN OUT I={IF(V(active,GND)>.5,MIN(MIN(V(limit,GND),MAX(0,(V(IN,GND)-4.5)*1)),MAX(0,MIN((4.4-V(OUT,GND))*10,V(IN,OUT)/.3))),0)}
+Bcharge OUT BAT I={IF(V(active,GND)>.5 & V(CE,GND)<.4 & V(TS,GND)>.3 & V(TS,GND)<2.1,MIN(MAX(0,(V(OUT,GND)-4.3)*10),MIN(-890*I(Vset),MAX(0,(4.2-V(BAT,GND))*10))),0)}
+Bsupplement BAT OUT I={MAX(0,V(BAT,OUT)/.05)}
+Biq IN GND I={IF(V(active,GND)>.5,1.5m,0)}
+Bpg PG GND I={IF(V(present,GND)>.5,V(PG,GND)/20,0)}
+Bchg CHG GND I={IF(V(active,GND)>.5 & V(CE,GND)<.4 & V(TS,GND)>.3 & V(TS,GND)<2.1 & V(OUT,GND)>4.3001 & V(BAT,GND)<4.19,V(CHG,GND)/20,0)}
+Rtmr TMR GND 1e12
+Rit ITERM GND 1e12
+.ends
+
+* Average ideal control loop for the existing U3 FB network. No switched model
+* equivalence claimed. 90% efficiency is a scenario assumption, not a result.
+.subckt TPS63000_AVERAGE OUT L2 PGND L1 IN EN PS VINA GND FB EP
+Breg GND rail I={IF(V(EN,GND)>1 & V(IN,GND)>1.8,LIMIT(100*(.5-V(FB,GND)),-.5,.5),0)}
+Vout rail OUT 0
+Binput IN GND I={MAX(0,I(Vout))*V(OUT,GND)/MAX(1,V(IN,GND))/.9}
+Rsw L1 GND 1e9
+Rsw2 L2 GND 1e9
+.ends
+
+* Shunt knee at 2.5V with nominal 0.3-ohm dynamic resistance. This model is
+* qualified only at >100uA cathode current; low-current knee/temperature omitted.
+.subckt LM4040C25_FUNCTIONAL K A NC
+Bshunt K A I={MAX(0,(V(K,A)-2.5)/.3)}
+.ends
+
+* U6 fitted GPIO/UFP configuration; physical CC Rp/Rd voltages drive OD outputs.
+* Static advertisements only; CC debounce and USB protocol are not modeled.
+.subckt TUSB320LAI_FUNCTIONAL CC1 CC2 GND DET ADDR OUT3 OUT1 OUT2 ID PORT EN VDD
+Rcc1 CC1 GND 5.1k
+Rcc2 CC2 GND 5.1k
+Rdet DET GND 95k
+Battach attached GND V={IF(V(DET,GND)>.4 & V(VDD,GND)>2.7,1,0)}
+Bcc cc GND V={MAX(V(CC1,GND),V(CC2,GND))}
+Bout1 OUT1 GND I={IF(V(attached,GND)>.5 & V(cc,GND)>.66,V(OUT1,GND)/20,0)}
+Bout2 OUT2 GND I={IF(V(attached,GND)>.5 & (V(cc,GND)<.66 | V(cc,GND)>1.23),V(OUT2,GND)/20,0)}
+.ends
+
+* AO3400A nominal low-frequency gate switch: Vth=1.05V and Rds(on)=.048ohm.
+* AOS data-sheet bounds. Does not validate switching transients or gate charge.
+.subckt AO3400A_SWITCH G S D
+Sgate D S G S QSW
+.model QSW SW(Ron=.048 Roff=1e12 Vt=1.05 Vh=.05)
+Cgs G S 580p
+Cgd G D 50p
+Dbody S D BODY
+.model BODY D(Is=1n N=1.5)
+.ends
+
+
+* TPS22950 functional envelope after TI PSpice model failed ngspice qualification.
+* TI SLVSFJ2B section 9.3.3: I(A)=1.18*R(kohm)^-1.072. No thermal/retry model.
+.subckt TPS22950_FUNCTIONAL FLT GND ILIM ON IN OUT
+Vilim ILIM GND 1
+Bpass IN OUT I={IF(V(ON,GND)>1 & V(IN,GND)>1.8,MIN(MAX(0,V(IN,OUT)/.034),1.18*POW(MAX(1e-9,-1000*I(Vilim)),1.072)),0)}
+Bqod OUT GND I={IF(V(ON,GND)<.35,V(OUT,GND)/150,0)}
+.ends

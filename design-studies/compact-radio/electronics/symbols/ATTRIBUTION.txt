@@ -1,0 +1,19 @@
+This project-local symbol subset is derived from the KiCad 9.0.7 symbol
+libraries maintained by the KiCad community. Changes include selection into
+smaller files, formatting, flattening inherited symbols, and adding explicit
+ground/case pad 0 to the Panasonic switch derived from KiCad's SW_Push.
+The TUSB320LAIRWBR symbol is derived from TUSB320I, with its exact part
+name and datasheet updated after checking the physical pin table.
+The TLV7042 block symbol was drawn for this project from TI's physical pin
+table. Manufacturer datasheet references are recorded in the check reports.
+
+Source: https://gitlab.com/kicad/libraries/kicad-symbols
+License: Creative Commons Attribution-ShareAlike 4.0, with the KiCad
+electronic-design exception. The exception does not relicense a redistributed
+library collection. This subset retains the library license.
+
+License and exception: https://www.kicad.org/libraries/license/
+License legal text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Electronic designs using the symbols are covered by the exception described
+on the KiCad license page. Library symbols are provided without warranty.

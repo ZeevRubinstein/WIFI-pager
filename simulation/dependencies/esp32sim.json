@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/mikroverk/esp32sim.git",
+  "revision": "357b0e542dfe97d4c62ec4a15c01c4969164448c",
+  "patch": "esp32sim-spi-fifo.patch",
+  "scope": "Isolated SPI FIFO delivery timing used by the native pager console; not a change to pager firmware."
+}

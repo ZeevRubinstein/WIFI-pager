@@ -1,0 +1,17 @@
+(fp_lib_table
+  (version 7)
+  (lib
+    (name "Compact")
+    (type "KiCad")
+    (uri "${KIPRJMOD}/footprints/Compact.pretty")
+    (options "")
+    (descr "Compact candidate")
+  )
+  (lib
+    (name "Pager")
+    (type "KiCad")
+    (uri "${KIPRJMOD}/../../../rev-f/electronics/footprints/Pager.pretty")
+    (options "")
+    (descr "Existing audited pager footprints")
+  )
+)

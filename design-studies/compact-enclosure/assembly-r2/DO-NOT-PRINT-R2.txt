@@ -1,0 +1,22 @@
+PLASTICS R2 — WORK IN PROGRESS / DO NOT PRINT
+
+This directory is an intermediate repair, not the final STL/Bambu release.
+R1 remains withdrawn. No replacement Bambu project or G-code is released.
+
+Changes: continuous 2.4 mm rear floor; internal removable battery retainers;
+blind M2 insert bosses; wider retainers; thicker LCD rails and key bridge;
+stronger battery guides; positive screw-tip clearance. The compact PCBs are
+unchanged. Case dimensions are now 71.7 x 61.8 x 26.5 mm (+2.3 mm depth).
+
+Still required: actual purchasable battery and approved dimensional allowance;
+battery anti-rattle/contact lining; antenna/coax and battery/NTC strain relief;
+LCD/FPC fit; motor contact preload; switch alignment/overtravel; structural
+qualification; final complete assembly instructions; Bambu slicing and
+independent toolpath checks. A physical first-fit test is still required.
+
+Assembly order correction: fit motor and cushion to the frame BEFORE the PCB.
+Fit battery to the detached rear cover BEFORE its two removable retainers;
+install four inserts and four M2x6 screws from the inside. The retainers seat
+on rigid bosses, not on the pouch. Remove all four screws/retainers before
+removing the battery. Route/connect leads before closing; strain relief and
+service-loop geometry are still unresolved. Never pull the pack by its wires.

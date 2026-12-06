@@ -1,0 +1,16 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "SHA-256 digests of two excluded fixture files, not credential values"
+condition = "AND"
+paths = ['''simulation/coupled-evaluation/interactive/inputs\.json$''']
+regexTarget = "line"
+regexes = ['''^\s*"simulation/coupled-evaluation/actual-board/active-loads/private/(secrets\.json|server\.key)": "[0-9a-f]{64}",?$''']
+
+[[allowlists]]
+description = "SHA-256 source hashes of the key UI implementation and test"
+condition = "AND"
+paths = ['''docs/repository-review\.json$''']
+regexTarget = "line"
+regexes = ['''^\s*"firmware/(tests/keys\.cpp|src/keys\.h)": "[0-9a-f]{64}",?$''']

@@ -1,0 +1,176 @@
+(kicad_sch
+  (version 2.02501e+07)
+  (generator eeschema)
+  (uuid "e89d3596-e2f1-5d98-8205-7db7ffa707cd")
+  (paper "A4")
+  (title_block
+    (title "Compact pager - radio migration candidate")
+    (rev "F-draft")
+    (comment 1 "UNROUTED ENGINEERING STUDY - NOT FOR FABRICATION")
+  )
+  (lib_symbols)
+  (sheet
+    (at 20 40)
+    (size 120 35)
+    (stroke
+      (width 0.1524)
+      (type solid)
+    )
+    (fill
+      (color 0 0 0 0)
+    )
+    (uuid "525643b1-dbf3-5d3e-9a88-7843ead43845")
+    (property "Sheetname" "Power and battery temperature protection"
+      (at 20 38 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (property "Sheetfile" "sheets/power.kicad_sch"
+      (at 20 77 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (instances
+      (project "Pager-Compact"
+        (path "/e89d3596-e2f1-5d98-8205-7db7ffa707cd"
+          (page "2")
+        )
+      )
+    )
+  )
+  (sheet
+    (at 155 40)
+    (size 120 35)
+    (stroke
+      (width 0.1524)
+      (type solid)
+    )
+    (fill
+      (color 0 0 0 0)
+    )
+    (uuid "7e0f254f-d3b1-5b9d-9d7e-a4f7891d8ed2")
+    (property "Sheetname" "ESP32, boot, keys and service"
+      (at 155 38 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (property "Sheetfile" "sheets/control.kicad_sch"
+      (at 155 77 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (instances
+      (project "Pager-Compact"
+        (path "/e89d3596-e2f1-5d98-8205-7db7ffa707cd"
+          (page "3")
+        )
+      )
+    )
+  )
+  (sheet
+    (at 20 105)
+    (size 120 35)
+    (stroke
+      (width 0.1524)
+      (type solid)
+    )
+    (fill
+      (color 0 0 0 0)
+    )
+    (uuid "efea82fa-e2cc-5419-9969-fa793304ff87")
+    (property "Sheetname" "USB-C sink and programming"
+      (at 20 103 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (property "Sheetfile" "sheets/usb.kicad_sch"
+      (at 20 142 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (instances
+      (project "Pager-Compact"
+        (path "/e89d3596-e2f1-5d98-8205-7db7ffa707cd"
+          (page "4")
+        )
+      )
+    )
+  )
+  (sheet
+    (at 155 105)
+    (size 120 35)
+    (stroke
+      (width 0.1524)
+      (type solid)
+    )
+    (fill
+      (color 0 0 0 0)
+    )
+    (uuid "4467dc78-0f76-52a1-b4ed-1460debe9ad6")
+    (property "Sheetname" "Display and vibration"
+      (at 155 103 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (property "Sheetfile" "sheets/display.kicad_sch"
+      (at 155 142 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (justify left)
+      )
+    )
+    (instances
+      (project "Pager-Compact"
+        (path "/e89d3596-e2f1-5d98-8205-7db7ffa707cd"
+          (page "5")
+        )
+      )
+    )
+  )
+  (text "All sheets belong to ONE populated PCB. Draft interfaces are connected by named global nets."
+    (at 20 160 0)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left)
+    )
+    (uuid "8e167f71-87e1-53e3-a182-7cdb6f37561c")
+  )
+  (sheet_instances
+    (path "/"
+      (page "1")
+    )
+  )
+  (embedded_fonts no)
+)

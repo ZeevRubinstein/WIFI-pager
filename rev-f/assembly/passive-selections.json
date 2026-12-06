@@ -1,0 +1,539 @@
+{
+  "status": "Exact component batch applied; circuit, physical and both-vendor acceptance still open",
+  "parts": [
+    {
+      "designators": [
+        "R20",
+        "R21"
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "UNI-ROYAL (Uniroyal Electronics)",
+      "mpn": "0603WAF3651T5E",
+      "jlcpcb_code": "C22999",
+      "value": "3.65k",
+      "engineering_tolerance_fraction": 0.04,
+      "qualification_family": "royal_0603_1pct_100ppm",
+      "source": "references/shortlist/ROYALOHM-GeneralPurpose.pdf",
+      "body_max_LWH_mm": [
+        1.7,
+        0.9,
+        0.55
+      ]
+    },
+    {
+      "designators": [
+        "R22"
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "UNI-ROYAL (Uniroyal Electronics)",
+      "mpn": "0603WAF6802T5E",
+      "jlcpcb_code": "C23231",
+      "value": "68k",
+      "engineering_tolerance_fraction": 0.04,
+      "qualification_family": "royal_0603_1pct_100ppm",
+      "source": "references/shortlist/ROYALOHM-GeneralPurpose.pdf",
+      "body_max_LWH_mm": [
+        1.7,
+        0.9,
+        0.55
+      ]
+    },
+    {
+      "designators": [
+        "R23",
+        "R24",
+        "R25",
+        "R26",
+        "R47",
+        "R48",
+        "R3",
+        "R4",
+        "R51",
+        "R52",
+        "R61",
+        "R62",
+        "R63",
+        "R64",
+        "R65",
+        "R66",
+        "R71"
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "UNI-ROYAL (Uniroyal Electronics)",
+      "mpn": "0603WAF1003T5E",
+      "jlcpcb_code": "C25803",
+      "value": "100k",
+      "engineering_tolerance_fraction": 0.04,
+      "qualification_family": "royal_0603_1pct_100ppm",
+      "source": "references/shortlist/ROYALOHM-GeneralPurpose.pdf",
+      "body_max_LWH_mm": [
+        1.7,
+        0.9,
+        0.55
+      ]
+    },
+    {
+      "designators": [
+        "R30",
+        "R70"
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "UNI-ROYAL (Uniroyal Electronics)",
+      "mpn": "0603WAF1000T5E",
+      "jlcpcb_code": "C22775",
+      "value": "100",
+      "engineering_tolerance_fraction": 0.045,
+      "qualification_family": "royal_0603_1pct_100ppm",
+      "source": "references/shortlist/ROYALOHM-GeneralPurpose.pdf",
+      "body_max_LWH_mm": [
+        1.7,
+        0.9,
+        0.55
+      ]
+    },
+    {
+      "designators": [
+        "R31"
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "PANASONIC",
+      "mpn": "ERA3AEB563V",
+      "jlcpcb_code": "C445639",
+      "value": "56k",
+      "engineering_tolerance_fraction": 0.005,
+      "qualification_family": "panasonic_era3a_0p1_25ppm",
+      "source": "references/shortlist/PANASONIC-ERA-A.pdf",
+      "body_max_LWH_mm": [
+        1.8,
+        1,
+        0.55
+      ]
+    },
+    {
+      "designators": [
+        "R32"
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "PANASONIC",
+      "mpn": "ERA3AEB103V",
+      "jlcpcb_code": "C190610",
+      "value": "10k",
+      "engineering_tolerance_fraction": 0.005,
+      "qualification_family": "panasonic_era3a_0p1_25ppm",
+      "source": "references/shortlist/PANASONIC-ERA-A.pdf",
+      "body_max_LWH_mm": [
+        1.8,
+        1,
+        0.55
+      ]
+    },
+    {
+      "designators": [
+        "R40"
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "UNI-ROYAL (Uniroyal Electronics)",
+      "mpn": "0603WAF3901T5E",
+      "jlcpcb_code": "C23018",
+      "value": "3.9k",
+      "engineering_tolerance_fraction": 0.04,
+      "qualification_family": "royal_0603_1pct_100ppm",
+      "source": "references/shortlist/ROYALOHM-GeneralPurpose.pdf",
+      "body_max_LWH_mm": [
+        1.7,
+        0.9,
+        0.55
+      ]
+    },
+    {
+      "designators": [
+        "R41"
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "YAGEO",
+      "mpn": "RT0603BRD0782KL",
+      "jlcpcb_code": "C728598",
+      "value": "82k",
+      "engineering_tolerance_fraction": 0.015,
+      "qualification_family": "yageo_rt_0603_0p1_25ppm",
+      "source": "references/shortlist/YAGEO-RT.pdf",
+      "body_max_LWH_mm": [
+        1.7,
+        0.9,
+        0.55
+      ]
+    },
+    {
+      "designators": [
+        "R42"
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "YAGEO",
+      "mpn": "RT0603BRD0718KL",
+      "jlcpcb_code": "C309650",
+      "value": "18k",
+      "engineering_tolerance_fraction": 0.015,
+      "qualification_family": "yageo_rt_0603_0p1_25ppm",
+      "source": "references/shortlist/YAGEO-RT.pdf",
+      "body_max_LWH_mm": [
+        1.7,
+        0.9,
+        0.55
+      ]
+    },
+    {
+      "designators": [
+        "R43"
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "YAGEO",
+      "mpn": "RT0603BRD0733KL",
+      "jlcpcb_code": "C705768",
+      "value": "33k",
+      "engineering_tolerance_fraction": 0.015,
+      "qualification_family": "yageo_rt_0603_0p1_25ppm",
+      "source": "references/shortlist/YAGEO-RT.pdf",
+      "body_max_LWH_mm": [
+        1.7,
+        0.9,
+        0.55
+      ]
+    },
+    {
+      "designators": [
+        "R44"
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "YAGEO",
+      "mpn": "RT0603BRD0768KL",
+      "jlcpcb_code": "C705793",
+      "value": "68k",
+      "engineering_tolerance_fraction": 0.015,
+      "qualification_family": "yageo_rt_0603_0p1_25ppm",
+      "source": "references/shortlist/YAGEO-RT.pdf",
+      "body_max_LWH_mm": [
+        1.7,
+        0.9,
+        0.55
+      ]
+    },
+    {
+      "designators": [
+        "R49",
+        "R5",
+        "R7"
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "UNI-ROYAL (Uniroyal Electronics)",
+      "mpn": "0603WAF1004T5E",
+      "jlcpcb_code": "C22935",
+      "value": "1M",
+      "engineering_tolerance_fraction": 0.04,
+      "qualification_family": "royal_0603_1pct_100ppm",
+      "source": "references/shortlist/ROYALOHM-GeneralPurpose.pdf",
+      "body_max_LWH_mm": [
+        1.7,
+        0.9,
+        0.55
+      ]
+    },
+    {
+      "designators": [
+        "R1",
+        "R2",
+        "RK1",
+        "RK2",
+        "RK3",
+        "RK4"
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "UNI-ROYAL (Uniroyal Electronics)",
+      "mpn": "0603WAF1002T5E",
+      "jlcpcb_code": "C25804",
+      "value": "10k",
+      "engineering_tolerance_fraction": 0.04,
+      "qualification_family": "royal_0603_1pct_100ppm",
+      "source": "references/shortlist/ROYALOHM-GeneralPurpose.pdf",
+      "body_max_LWH_mm": [
+        1.7,
+        0.9,
+        0.55
+      ]
+    },
+    {
+      "designators": [
+        "R6",
+        "R8"
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "UNI-ROYAL (Uniroyal Electronics)",
+      "mpn": "0603WAF3303T5E",
+      "jlcpcb_code": "C23137",
+      "value": "330k",
+      "engineering_tolerance_fraction": 0.04,
+      "qualification_family": "royal_0603_1pct_100ppm",
+      "source": "references/shortlist/ROYALOHM-GeneralPurpose.pdf",
+      "body_max_LWH_mm": [
+        1.7,
+        0.9,
+        0.55
+      ]
+    },
+    {
+      "designators": [
+        "R10",
+        "R11"
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "UNI-ROYAL (Uniroyal Electronics)",
+      "mpn": "0603WAF220JT5E",
+      "jlcpcb_code": "C23345",
+      "value": "22",
+      "engineering_tolerance_fraction": 0.045,
+      "qualification_family": "royal_0603_1pct_100ppm",
+      "source": "references/shortlist/ROYALOHM-GeneralPurpose.pdf",
+      "body_max_LWH_mm": [
+        1.7,
+        0.9,
+        0.55
+      ]
+    },
+    {
+      "designators": [
+        "R50"
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "RALEC",
+      "mpn": "RTT038873FTP",
+      "jlcpcb_code": "C103858",
+      "value": "887k",
+      "engineering_tolerance_fraction": 0.035,
+      "qualification_family": "ralec_rtt03_1pct_100ppm",
+      "source": "references/shortlist/RALEC-RTT.pdf",
+      "body_max_LWH_mm": [
+        1.7,
+        0.9,
+        0.55
+      ]
+    },
+    {
+      "designators": [
+        "R80"
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "YAGEO",
+      "mpn": "RT0603BRD0719K1L",
+      "jlcpcb_code": "C861184",
+      "value": "19.1k",
+      "engineering_tolerance_fraction": 0.015,
+      "qualification_family": "yageo_rt_0603_0p1_25ppm",
+      "source": "references/shortlist/YAGEO-RT.pdf",
+      "body_max_LWH_mm": [
+        1.7,
+        0.9,
+        0.55
+      ]
+    },
+    {
+      "designators": [
+        "R81"
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "UNI-ROYAL (Uniroyal Electronics)",
+      "mpn": "0603WAF1211T5E",
+      "jlcpcb_code": "C22835",
+      "value": "1.21k",
+      "engineering_tolerance_fraction": 0.04,
+      "qualification_family": "royal_0603_1pct_100ppm",
+      "source": "references/shortlist/ROYALOHM-GeneralPurpose.pdf",
+      "body_max_LWH_mm": [
+        1.7,
+        0.9,
+        0.55
+      ]
+    },
+    {
+      "designators": [
+        "R60"
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "manufacturer": "UNI-ROYAL (Uniroyal Electronics)",
+      "mpn": "0603WAF1052T5E",
+      "jlcpcb_code": "C22855",
+      "value": "10.5k",
+      "engineering_tolerance_fraction": 0.04,
+      "qualification_family": "royal_0603_1pct_100ppm",
+      "source": "references/shortlist/ROYALOHM-GeneralPurpose.pdf",
+      "body_max_LWH_mm": [
+        1.7,
+        0.9,
+        0.55
+      ]
+    },
+    {
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL10B105KA8NNNC",
+      "jlcpcb_code": "C29936",
+      "designators": [
+        "C1",
+        "C80"
+      ],
+      "value": "1u",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "source": "references/shortlist/capacitors/CL10B105KA8NNN.html"
+    },
+    {
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL21A106KAYNNNE",
+      "jlcpcb_code": "C15850",
+      "designators": [
+        "C2",
+        "C32",
+        "C33",
+        "C71"
+      ],
+      "value": "10u",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "source": "references/shortlist/capacitors/CL21A106KAYNNN.html"
+    },
+    {
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL21A226MAYNNNE",
+      "jlcpcb_code": "C602037",
+      "designators": [
+        "C21",
+        "C22",
+        "C30"
+      ],
+      "value": "22u",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "source": "references/shortlist/capacitors/CL21A226MAYNNN.html"
+    },
+    {
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL10B104KB8NNNC",
+      "jlcpcb_code": "C1591",
+      "designators": [
+        "C3",
+        "C4",
+        "C5",
+        "C50"
+      ],
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "source": "references/shortlist/capacitors/CL10B104KB8NNN.html"
+    },
+    {
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL21A475KAQNNNE",
+      "jlcpcb_code": "C1779",
+      "designators": [
+        "C20"
+      ],
+      "value": "4.7u",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "source": "references/shortlist/capacitors/CL21A475KAQNNN.html"
+    },
+    {
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL21B104KBCNNNC",
+      "jlcpcb_code": "C1711",
+      "designators": [
+        "C31",
+        "C40",
+        "C41",
+        "C42",
+        "C62",
+        "C63",
+        "C70"
+      ],
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "source": "references/shortlist/capacitors/CL21B104KBCNNN.html"
+    },
+    {
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL21B105KBFNNNE",
+      "jlcpcb_code": "C28323",
+      "designators": [
+        "C60",
+        "C61",
+        "C65"
+      ],
+      "value": "1u",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "source": "references/shortlist/capacitors/CL21B105KBFNNN.html"
+    },
+    {
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL21A225KBQNNNE",
+      "jlcpcb_code": "C377773",
+      "designators": [
+        "C64"
+      ],
+      "value": "2.2u",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "source": "references/shortlist/capacitors/CL21A225KBQNNN.html"
+    },
+    {
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL21B474KBFNNNE",
+      "jlcpcb_code": "C13967",
+      "designators": [
+        "C66",
+        "C67"
+      ],
+      "value": "470n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "source": "references/shortlist/capacitors/CL21B474KBFNNN.html"
+    },
+    {
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL10B103KB8NNNC",
+      "jlcpcb_code": "C1589",
+      "designators": [
+        "CK1",
+        "CK2",
+        "CK3",
+        "CK4"
+      ],
+      "value": "10n",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "source": "references/shortlist/capacitors/CL10B103KB8NNN.html"
+    },
+    {
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL21C390JBANNNC",
+      "jlcpcb_code": "C296723",
+      "designators": [
+        "C34"
+      ],
+      "value": "39p",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "source": "references/shortlist/capacitors/CL21C390JBANNN.html"
+    },
+    {
+      "designators": [
+        "D3"
+      ],
+      "value": "SS14",
+      "footprint": "Diode_SMD:D_SMA",
+      "manufacturer": "MDD (Microdiode Semiconductor)",
+      "mpn": "SS14",
+      "jlcpcb_code": "C2480",
+      "source": "references/shortlist/MDD-SS14.pdf",
+      "body_max_LWH_mm": [
+        4.5,
+        2.8,
+        2.45
+      ],
+      "overall_length_max_mm": 5.3
+    }
+  ],
+  "qualification_open": [
+    "Total-error and capacitor curve calculations are engineering screens, not combined lifetime guarantees",
+    "Power-save ripple, transient/thermal/EMI performance and actual cell/probe remain unqualified",
+    "Final populated enclosure and first-article measurements required",
+    "Exact sourcing and accepted five-PCBA quotes from both vendors remain required"
+  ]
+}

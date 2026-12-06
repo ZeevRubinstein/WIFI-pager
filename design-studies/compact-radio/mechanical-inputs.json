@@ -1,0 +1,15 @@
+{
+  "case_depth_mm": 22.0,
+  "flex_fold_radius_mm": 4.05,
+  "flex_root_straight_mm": 3.0,
+  "flex_reserved_xy_mm": [58.4, 8.4, 68.5, 40.3],
+  "top_edge_notches": [
+    {"name": "coax", "xmin": 24.0, "xmax": 25.3, "bottom": 4.4},
+    {"name": "battery_and_NTC_leads", "xmin": 34.3, "xmax": 38.1, "bottom": 7.0}
+  ],
+  "battery_maximum_mm": [62.3, 35.3, 5.3],
+  "battery_origin_mm": [4.0, 9.0, 15.2],
+  "battery_thickness_reservation_factor": 1.2,
+  "battery_reservation_note": "503562 drawing maximum plus an engineering 20% thickness space reservation. Not a manufacturer-approved swelling allowance or a selected purchasable pack.",
+  "reason": "S2B-PH-SM4-TB is 6.4 mm high; the motor working envelope is 5.8 +/-0.2 mm. Both collided with the LCD in the former 9.35 mm PCB-front stack. Increased fold radius moves the PCB front to 11.45 mm; added edge notches carry wires without squeezing them between the PCB and shell."
+}
