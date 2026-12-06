@@ -14,7 +14,11 @@ The enclosure is work in progress. Screen/flex clearance, connector mating/cable
 - That run used limited power models. It does not establish complete electrical correctness, real RF, EMI, thermal behavior, battery life or physical five-second delivery. LCD bytes did not traverse an analog per-bit U8 model.
 - U3/U8/U10 qualification remains open. The older Wokwi/Cloudflare TLS problem is separate from the native console.
 
-The latest U3 **unit** sensitivity study completed four runs and aborted one. Reduced-capacitance runs reached approximately 3.681 V after startup at both tested timesteps. That bench included C32/C33 but omitted other native 3.3 V rail capacitors; this is not evidence that the full PCB overshoots to that voltage. The full rail-capacitor follow-up is prepared but unexecuted. No model was promoted.
+The earlier U3 **unit** sensitivity study completed four runs and aborted one. Reduced-capacitance runs reached approximately 3.681 V after startup at both tested timesteps. That bench included C32/C33 but omitted other native 3.3 V rail capacitors; this is not evidence that the full PCB overshoots to that voltage.
+
+The follow-up now includes all eight direct 3.3 V capacitors. Both native ngspice TABLE cases failed before the required 3 ms duration: typical capacitance at 0.145 ms and the reduced-capacitance sensitivity at 1.003 ms. An exact piecewise-linear translation passed 385 static checks but its two transient cases also failed, at 0.329 ms and 0.185 ms. Thus TABLE rounding alone does not explain the convergence failure. The named failing node belongs inside the U3 model, not the board's U4 comparator. These partial runs neither validate the rail nor establish a physical PCB fault. No model was promoted.
+
+An independent-solver U3 cross-check is prepared alongside the earlier U10 cases. It has not run; LTspice license acceptance is pending. Comparison results must remain local under the included license restrictions. Full firmware/circuit qualification remains incomplete.
 
 ## Publication checks
 

@@ -170,3 +170,6 @@
 !/.gitleaks.toml
 !/docs/repository-review.json
 /simulation/coupled-evaluation/embedgym-project.html
+# Generated trial runners, model derivatives and local solver comparison output.
+/simulation/coupled-evaluation/actual-board/active-loads/u3-capacitor-review/rail-bank/table-exact/
+/simulation/coupled-evaluation/actual-board/active-loads/u3-capacitor-review/rail-bank/ltspice-crosscheck/
