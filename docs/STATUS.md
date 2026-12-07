@@ -1,12 +1,16 @@
-# Engineering status — 6 December 2026
+# Engineering status — 7 December 2026
 
 ## Hardware
 
-The two compact PCB layouts are frozen quote baselines. Firmware and PCB bytes were not changed for publication. Technical BOMs retain U4; inventory is not guaranteed by these files. Neither supplier has supplied a complete five-board delivered quote covering all parts, assembly and shipping. Account records and correspondence remain local.
+The two compact PCB layouts are frozen quote baselines. Firmware and PCB bytes were not changed for publication. Technical BOMs retain U4; inventory is not guaranteed by these files. PCBWay has now priced all 49 submitted BOM lines without listed substitutions, including U4, plus PCB fabrication and assembly for five boards. Shipping still requires a saved delivery address. JLCPCB manual parts selection is Processing. Neither supplier yet has a complete five-board delivered quote. Account records and correspondence remain local.
 
 The enclosure is work in progress. Screen/flex clearance, connector mating/cable paths, battery/harness selection and key/spring tolerances remain unresolved. Earlier prints failed. No final STL/3MF is released and this document authorizes no PCB changes.
 
+The battery envelope review found that a nominal BAK pack box clears the current rear-shell guides, but its datasheet-text maximum box intersects them. The larger TinyTronics maximum box also intersects the guides. Six declared envelope cases were checked against the existing CAD and exported meshes; this is a geometric screen, not physical fit or a selected battery. Exact pack drawings, five-pack availability and delivery remain unverified. No PCB or plastic geometry was changed by this review.
+
 ## Software and simulation
+
+- New ten-profile native integration: wrong-password rejection and all ten saved-profile selections passed. The actual firmware connected on profile ten, delivered a full SPI LCD bitmap in 3.232 simulated seconds after backend page creation, and stored the key-confirmed reply in SQLite. A separate saved-evidence audit passed 43 checks with all 508 protected inputs unchanged. This does not qualify RF, full AP security, restart recovery, electrical models or battery endurance. Evidence remains local under `active-loads/wifi-profile-review/verification.json`.
 
 - Firmware includes battery/VBUS ADC reads, charging policy, four-key UI, display sleep/wake, persistent configuration and replies.
 - The Mac API supports individual inboxes, role-separated credentials, SQLite persistence and idempotent page creation/replies.
